@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tenmiencuaban.com/sitemap.xml
+Sitemap: https://tienich.dynv6.net/sitemap.xml
