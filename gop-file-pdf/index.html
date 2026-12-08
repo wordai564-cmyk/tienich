@@ -1231,7 +1231,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   function isPdf(f){return f.type==='application/pdf'||/\.pdf$/i.test(f.name)}
 
   /* ===== Trang chủ: lưới công cụ + nhận diện file tự động ===== */
-  var GN=[['Từ PDF sang định dạng khác','#e5484d'],['Từ định dạng khác sang PDF','#2f6fed'],['Công cụ tổ chức file PDF','#8e4ec6'],['Ảnh, bảng dữ liệu & khác','#30a46c']];
+  var GN=[['Từ PDF sang định dạng khác','#e5484d'],['Từ định dạng khác sang PDF','#2f6fed'],['Công cụ tổ chức file PDF','#8e4ec6'],['Ảnh, bảng dữ liệu & khác','#30a46c'],['Công cụ video','#f76b15']];
   var TOOLS=[
     {g:0,v:5,t:'PDF → Word / TXT',d:'Trích toàn bộ chữ trong PDF (văn bản thô)'},
     {g:0,v:3,t:'PDF → Ảnh (JPG, PNG)',d:'Xuất từng trang PDF ra ảnh độ nét cao'},
@@ -1248,7 +1248,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     {g:3,v:1,t:'Ảnh → PDF / Word / Đổi đuôi ảnh',d:'Ghép ảnh, nhận dạng chữ & công thức'},
     {g:3,v:2,t:'Nén ảnh',d:'Giảm MB xuống KB hàng loạt'},
     {g:3,v:6,t:'CSV ↔ Excel',d:'Đổi qua lại, giữ tiếng Việt'},
-    {g:3,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'}
+    {g:4,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'}
   ];
   var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13],jpeg:[12,13],png:[12,13],webp:[12,13],csv:[14,6],mp4:[15],mov:[15],webm:[15],m4v:[15],mkv:[15],ogv:[15],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
   var hfiles=[];
