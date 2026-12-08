@@ -268,6 +268,89 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     <div id="cmsg" role="status" style="min-height:22px;margin:10px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
   </div>
 </main>
+<main class="wrap" id="viewV2g" hidden>
+  <div class="hero">
+    <h1>Chuyển video sang GIF – Chọn nhiều mức chất lượng</h1>
+    <p>Từ MP4, MOV, WebM • Xử lý trực tiếp trên máy • Không logo, không giới hạn lượt dùng</p>
+  </div>
+  <input type="file" id="vfile" accept="video/*,.mp4,.mov,.webm,.m4v,.mkv" hidden>
+  <div class="drop" id="vdrop" tabindex="0" role="button" aria-label="Chọn video để chuyển sang GIF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+    <strong>Bấm để chọn video hoặc kéo thả vào đây</strong>
+    <small>Hỗ trợ MP4, MOV, WebM – mỗi GIF dài tối đa 30 giây</small>
+  </div>
+  <div id="vwork" hidden>
+    <video id="vvideo" controls playsinline muted preload="auto" style="width:100%;max-height:360px;margin-top:6px;border-radius:12px;background:#000"></video>
+    <div class="bar">
+      <label>Chất lượng
+        <select id="vpreset">
+          <option value="low">Thấp – nhẹ nhất (320 px, 8 khung/giây, 32 màu)</option>
+          <option value="mid" selected>Trung bình – cân bằng (480 px, 10 khung/giây, 64 màu)</option>
+          <option value="high">Cao – mượt, nét (640 px, 15 khung/giây, 128 màu)</option>
+          <option value="ultra">Rất cao – nét nhất (800 px, 20 khung/giây, 256 màu)</option>
+          <option value="custom">Tùy chỉnh</option>
+        </select>
+      </label>
+      <label>Bắt đầu từ giây thứ
+        <input type="number" id="vstart" min="0" step="0.1" value="0">
+      </label>
+      <label>Kết thúc ở giây thứ
+        <input type="number" id="vend" min="0" step="0.1" value="10">
+      </label>
+      <label>Lặp lại
+        <select id="vloop">
+          <option value="1">Lặp vô hạn</option>
+          <option value="0">Chỉ phát 1 lần</option>
+        </select>
+      </label>
+    </div>
+    <div class="bar" id="vcustom" hidden>
+      <label>Chiều rộng ảnh
+        <select id="vw">
+          <option value="240">240 px</option>
+          <option value="320">320 px</option>
+          <option value="480" selected>480 px</option>
+          <option value="640">640 px</option>
+          <option value="800">800 px</option>
+          <option value="1024">1024 px</option>
+          <option value="1280">1280 px</option>
+        </select>
+      </label>
+      <label>Số khung hình mỗi giây
+        <select id="vfps">
+          <option value="5">5</option>
+          <option value="8">8</option>
+          <option value="10" selected>10</option>
+          <option value="12">12</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+          <option value="25">25</option>
+        </select>
+      </label>
+      <label>Số màu
+        <select id="vcol">
+          <option value="31">32 màu (nhẹ)</option>
+          <option value="63" selected>64 màu</option>
+          <option value="127">128 màu</option>
+          <option value="255">256 màu (đẹp nhất)</option>
+        </select>
+      </label>
+      <label style="flex-direction:row;align-items:center;gap:8px;flex:1 1 170px"><input type="checkbox" id="vdit" style="width:auto;height:auto"> Làm mịn màu (file nặng hơn)</label>
+    </div>
+    <p class="hint" id="vinfo"></p>
+    <p class="hint">Chất lượng càng cao thì GIF càng nét nhưng càng nặng. Muốn file nhẹ, hãy chọn mức thấp và cắt ngắn đoạn video.</p>
+    <div class="bar" style="margin-top:10px">
+      <button class="btn ghost" id="vchange" type="button">Đổi video</button>
+      <button class="btn" id="vgo" type="button">TẠO GIF</button>
+    </div>
+    <div id="vmsg" role="status" style="min-height:22px;margin:10px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
+    <div id="vout" hidden style="margin-top:14px;text-align:center">
+      <img id="vimg" alt="Ảnh GIF kết quả" style="max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line)">
+      <p class="hint" id="vstat" style="font-weight:700;font-size:15px;color:var(--text)"></p>
+      <div class="bar" style="justify-content:center"><button class="btn" id="vdl" type="button">TẢI GIF</button></div>
+    </div>
+  </div>
+</main>
 <main class="wrap" id="viewPdf" hidden>
   <div class="hero">
     <h1>Tách file PDF và chuyển PDF sang ảnh – Miễn phí</h1>
@@ -408,7 +491,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   </div>
 </main>
 <footer>© 2026 Tiện ích – Bộ công cụ PDF và ảnh miễn phí</footer>
-<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
 <div id="cropper" hidden>
   <div class="cropcard">
     <b>Kéo trong khung để di chuyển, kéo mép khung để chỉnh, kéo ngoài khung để vẽ khung mới</b>
@@ -494,7 +577,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   })});
   ['dragleave','drop'].forEach(function(n){window.addEventListener(n,function(e){if(n==='drop'||e.target===document.documentElement)drop.classList.remove('over')})});
   window.addEventListener('drop',function(e){
-    if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();var fl=Array.from(e.dataTransfer.files);if(!$('viewHome').hidden)hHandle(fl);else if(!$('viewPdf').hidden)pdfLoad(fl[0]);else if(!$('viewMerge').hidden)mergeAdd(fl);else if(!$('viewP2t').hidden)p2tLoad(fl[0]);else if(!$('viewSheet').hidden)sheetLoad(fl[0]);else if(!$('viewH2p').hidden)h2pLoad(fl[0]);else if(!$('viewOrg').hidden)orgLoad(fl[0]);else if(!$('viewO2p').hidden)o2pLoad(fl[0]);else if(!$('viewP2x').hidden)p2xLoad(fl[0]);else if($('viewComp').hidden)addFiles(fl);else caddFiles(fl)}
+    if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();var fl=Array.from(e.dataTransfer.files);if(!$('viewHome').hidden)hHandle(fl);else if(!$('viewPdf').hidden)pdfLoad(fl[0]);else if(!$('viewMerge').hidden)mergeAdd(fl);else if(!$('viewP2t').hidden)p2tLoad(fl[0]);else if(!$('viewSheet').hidden)sheetLoad(fl[0]);else if(!$('viewH2p').hidden)h2pLoad(fl[0]);else if(!$('viewOrg').hidden)orgLoad(fl[0]);else if(!$('viewO2p').hidden)o2pLoad(fl[0]);else if(!$('viewP2x').hidden)p2xLoad(fl[0]);else if(!$('viewV2g').hidden)vidLoad(fl[0]);else if($('viewComp').hidden)addFiles(fl);else caddFiles(fl)}
   });
 
   var A4={w:595.28,h:841.89},MARGIN=20,MAXPT=14400;
@@ -940,7 +1023,202 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   $('pmode').onchange=function(){$('pdpiWrap').hidden=!/^(jpg|png)$/.test($('pmode').value)};
   $('pgo').onclick=pdfExport;
 
-  var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint'];
+  /* ===== Video → GIF (chạy ngay trên máy, tự viết bộ mã hóa GIF) ===== */
+  var vname='video',vsay=mkSay('vmsg'),vbusy=false,vtok=0,vsrc=null,vgifUrl=null,vgifBlob=null,vdur=0;
+  var VPRE={low:{w:320,fps:8,k:31,dit:false},mid:{w:480,fps:10,k:63,dit:false},high:{w:640,fps:15,k:127,dit:false},ultra:{w:800,fps:20,k:255,dit:true}};
+  function vSettings(){
+    var p=$('vpreset').value;
+    if(p!=='custom')return VPRE[p];
+    return {w:+$('vw').value,fps:+$('vfps').value,k:+$('vcol').value,dit:$('vdit').checked};
+  }
+  function vRange(){
+    var st=vSettings(),s=Math.max(0,parseFloat($('vstart').value)||0),e=parseFloat($('vend').value);
+    if(s>=vdur)s=Math.max(0,vdur-1);
+    if(!(e>s))e=Math.min(vdur,s+10);
+    e=Math.min(e,vdur);
+    var maxDur=Math.min(30,600/st.fps),capped=false;
+    if(e-s>maxDur){e=s+maxDur;capped=true}
+    return {s:s,e:e,capped:capped,maxDur:maxDur};
+  }
+  function vInfo(){
+    var v=$('vvideo');if(!v.videoWidth){$('vinfo').textContent='';return}
+    var st=vSettings(),R=vRange(),tw=Math.min(st.w,v.videoWidth),th=Math.round(tw*v.videoHeight/v.videoWidth),n=Math.max(1,Math.floor((R.e-R.s)*st.fps));
+    $('vcustom').hidden=$('vpreset').value!=='custom';
+    $('vinfo').textContent='Video gốc '+v.videoWidth+'×'+v.videoHeight+' px, dài '+vdur.toFixed(1)+' giây → GIF '+tw+'×'+th+' px, '+st.fps+' khung/giây, '+n+' khung hình ('+(R.e-R.s).toFixed(1)+' giây)'+(R.capped?'. Đoạn đã được giới hạn tối đa '+Math.floor(R.maxDur)+' giây ở mức này.':'.');
+  }
+  function vidLoad(file){
+    if(!file)return;
+    if(vbusy){vsay('Đang tạo GIF, vui lòng chờ xong rồi chọn video khác.',true);return}
+    if(!(/^video\//.test(file.type)||/\.(mp4|mov|webm|m4v|mkv|ogv|3gp)$/i.test(file.name))){vsay('Vui lòng chọn file video (MP4, MOV, WebM…).',true);return}
+    vtok++;
+    if(vsrc)URL.revokeObjectURL(vsrc);
+    if(vgifUrl){URL.revokeObjectURL(vgifUrl);vgifUrl=null}
+    vgifBlob=null;$('vout').hidden=true;$('vimg').removeAttribute('src');
+    vname=file.name.replace(/\.[^.]+$/,'')||'video';
+    var v=$('vvideo');vsrc=URL.createObjectURL(file);
+    $('vwork').hidden=false;$('vdrop').hidden=true;vsay('Đang đọc video…');$('vinfo').textContent='';
+    v.onloadedmetadata=function(){
+      vdur=v.duration;
+      if(!isFinite(vdur)||!v.videoWidth){vsay('Không đọc được video này. Hãy thử file MP4 (H.264) hoặc WebM.',true);return}
+      $('vstart').value='0';$('vend').value=String(Math.round(Math.min(vdur,10)*10)/10);
+      vsay('');vInfo();
+    };
+    v.onerror=function(){vsay('Trình duyệt này không đọc được video. Hãy thử file MP4 (H.264) hoặc WebM.',true)};
+    v.muted=true;v.preload='auto';v.src=vsrc;
+  }
+  function vSeek(v,t){
+    return new Promise(function(res,rej){
+      var done=false,to=setTimeout(function(){if(!done){done=true;v.removeEventListener('seeked',h);rej(new Error('Video bị treo khi tua tới giây '+t.toFixed(1)+'. Hãy thử lại hoặc dùng file MP4/WebM khác.'))}},10000);
+      function h(){if(done)return;done=true;clearTimeout(to);v.removeEventListener('seeked',h);setTimeout(res,0)}
+      v.addEventListener('seeked',h);
+      if(Math.abs(v.currentTime-t)<0.0005&&v.readyState>=2){v.currentTime=t+0.001}else v.currentTime=t;
+    });
+  }
+  function vPalette(hist,K){
+    var cols=[];for(var i=0;i<32768;i++)if(hist[i])cols.push(i);
+    if(!cols.length)cols=[0];
+    function ch(c,k){return k===0?(c>>10)&31:k===1?(c>>5)&31:c&31}
+    function mk(c){var mn=[31,31,31],mx=[0,0,0],w=0;for(var i=0;i<c.length;i++){var x=c[i];w+=hist[x]||1;for(var k=0;k<3;k++){var q=ch(x,k);if(q<mn[k])mn[k]=q;if(q>mx[k])mx[k]=q}}
+      var r=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],bk=r[0]>=r[1]&&r[0]>=r[2]?0:r[1]>=r[2]?1:2;return {c:c,w:w,ax:bk,rg:r[bk]}}
+    var boxes=[mk(cols)];
+    while(boxes.length<K){
+      var bi=-1,best=-1;
+      for(var b=0;b<boxes.length;b++){if(boxes[b].c.length>1&&boxes[b].rg*Math.sqrt(boxes[b].w)>best){best=boxes[b].rg*Math.sqrt(boxes[b].w);bi=b}}
+      if(bi<0||boxes[bi].rg===0)break;
+      var B=boxes[bi],ax=B.ax;
+      B.c.sort(function(a,b){return ch(a,ax)-ch(b,ax)});
+      var half=B.w/2,acc=0,cut=1;
+      for(var j=0;j<B.c.length-1;j++){acc+=hist[B.c[j]]||1;cut=j+1;if(acc>=half)break}
+      boxes.splice(bi,1,mk(B.c.slice(0,cut)),mk(B.c.slice(cut)));
+    }
+    var n=boxes.length,pal=new Uint8Array(n*3);
+    boxes.forEach(function(B,i){
+      var s=[0,0,0],w=0;
+      B.c.forEach(function(x){var h=hist[x]||1;w+=h;s[0]+=((x>>10)&31)*h;s[1]+=((x>>5)&31)*h;s[2]+=(x&31)*h});
+      for(var k=0;k<3;k++){var q=Math.round(s[k]/w);pal[i*3+k]=(q<<3)|(q>>2)}
+    });
+    var lut=new Uint8Array(32768);
+    for(var c=0;c<32768;c++){
+      var r=((c>>10)&31)*8+4,g=((c>>5)&31)*8+4,bl=(c&31)*8+4,bd=1e9,bj=0;
+      for(var p=0;p<n;p++){var dr=r-pal[p*3],dg=g-pal[p*3+1],db=bl-pal[p*3+2],dd=dr*dr+dg*dg+db*db;if(dd<bd){bd=dd;bj=p}}
+      lut[c]=bj;
+    }
+    return {pal:pal,n:n,lut:lut};
+  }
+  function vMapPlain(d,w,h,P,out){
+    var lut=P.lut,N=w*h;
+    for(var i=0,p=0;i<N;i++,p+=4)out[i]=lut[((d[p]>>3)<<10)|((d[p+1]>>3)<<5)|(d[p+2]>>3)]+1;
+  }
+  function vMapDither(d,w,h,P,out){
+    var lut=P.lut,pal=P.pal,er=new Int16Array((w+2)*3),nr=new Int16Array((w+2)*3);
+    for(var y=0;y<h;y++){
+      nr.fill(0);
+      for(var x=0;x<w;x++){
+        var p=(y*w+x)*4,e=(x+1)*3;
+        var r=d[p]+(er[e]>>4),g=d[p+1]+(er[e+1]>>4),b=d[p+2]+(er[e+2]>>4);
+        r=r<0?0:r>255?255:r;g=g<0?0:g>255?255:g;b=b<0?0:b>255?255:b;
+        var ci=lut[((r>>3)<<10)|((g>>3)<<5)|(b>>3)],q=ci*3;
+        out[y*w+x]=ci+1;
+        var dr=r-pal[q],dg=g-pal[q+1],db=b-pal[q+2];
+        er[e+3]+=dr*7;er[e+4]+=dg*7;er[e+5]+=db*7;
+        nr[e-3]+=dr*3;nr[e-2]+=dg*3;nr[e-1]+=db*3;
+        nr[e]+=dr*5;nr[e+1]+=dg*5;nr[e+2]+=db*5;
+        nr[e+3]+=dr;nr[e+4]+=dg;nr[e+5]+=db;
+      }
+      var t=er;er=nr;nr=t;
+    }
+  }
+  function vLzw(px,minCode){
+    var clear=1<<minCode,eoi=clear+1,next=eoi+1,size=minCode+1,cur=0,sh=0,bytes=[],dict=new Map();
+    function emit(c){cur|=c<<sh;sh+=size;while(sh>=8){bytes.push(cur&255);cur>>>=8;sh-=8}}
+    emit(clear);
+    var pre=px[0];
+    for(var i=1;i<px.length;i++){
+      var k=px[i],key=(pre<<8)|k,v=dict.get(key);
+      if(v!==undefined){pre=v}
+      else{
+        emit(pre);
+        if(next===4096){emit(clear);next=eoi+1;size=minCode+1;dict.clear()}
+        else{if(next>=(1<<size))size++;dict.set(key,next++)}
+        pre=k;
+      }
+    }
+    emit(pre);emit(eoi);
+    if(sh>0)bytes.push(cur&255);
+    var out=[minCode];
+    for(var p=0;p<bytes.length;p+=255){var n=Math.min(255,bytes.length-p);out.push(n);for(var q=0;q<n;q++)out.push(bytes[p+q])}
+    out.push(0);
+    return Uint8Array.from(out);
+  }
+  function vGifNew(w,h,P,loop){
+    var bits=2;while((1<<bits)<P.n+1)bits++;
+    var hd=[0x47,0x49,0x46,0x38,0x39,0x61,w&255,w>>8,h&255,h>>8,0x80|((bits-1)<<4)|(bits-1),0,0];
+    for(var i=0;i<(1<<bits);i++){if(i>=1&&i<=P.n){hd.push(P.pal[(i-1)*3],P.pal[(i-1)*3+1],P.pal[(i-1)*3+2])}else hd.push(0,0,0)}
+    if(loop)hd.push(0x21,0xFF,0x0B,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0);
+    return {w:w,h:h,bits:bits,out:[Uint8Array.from(hd)],prev:null,gce:null,acc:0,fr:0};
+  }
+  function vGifAdd(g,idx,delay){
+    var w=g.w,h=g.h,x0=0,y0=0,x1=w-1,y1=h-1,prev=g.prev;
+    if(prev){
+      x0=w;y0=h;x1=-1;y1=-1;
+      for(var y=0;y<h;y++)for(var x=0;x<w;x++){var i=y*w+x;if(idx[i]!==prev[i]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+      if(x1<0){if(g.gce){var nd=Math.min(65535,(g.gce[4]|(g.gce[5]<<8))+delay);g.gce[4]=nd&255;g.gce[5]=nd>>8}return}
+    }
+    var fw=x1-x0+1,fh=y1-y0+1,px=new Uint8Array(fw*fh);
+    for(var yy=0;yy<fh;yy++)for(var xx=0;xx<fw;xx++){var j=(y0+yy)*w+x0+xx;px[yy*fw+xx]=(prev&&prev[j]===idx[j])?0:idx[j]}
+    var gce=Uint8Array.from([0x21,0xF9,0x04,(1<<2)|(prev?1:0),delay&255,(delay>>8)&255,0,0]);
+    g.gce=gce;g.out.push(gce);
+    g.out.push(Uint8Array.from([0x2C,x0&255,x0>>8,y0&255,y0>>8,fw&255,fw>>8,fh&255,fh>>8,0]));
+    g.out.push(vLzw(px,g.bits));
+    g.prev=Uint8Array.from(idx);g.fr++;
+  }
+  function vGifEnd(g){g.out.push(Uint8Array.from([0x3B]));return new Blob(g.out,{type:'image/gif'})}
+  async function vGo(){
+    var v=$('vvideo');
+    if(vbusy)return;
+    if(!v.videoWidth){vsay('Chưa đọc được video. Hãy chọn lại file.',true);return}
+    var st=vSettings(),R=vRange(),tw=Math.max(2,Math.min(st.w,v.videoWidth)),th=Math.max(2,Math.round(tw*v.videoHeight/v.videoWidth));
+    var n=Math.max(1,Math.floor((R.e-R.s)*st.fps)),btn=$('vgo'),tok=++vtok;
+    vbusy=true;btn.disabled=true;$('vout').hidden=true;v.pause();vsay('');
+    try{
+      var c=document.createElement('canvas');c.width=tw;c.height=th;
+      var cx=c.getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high';
+      var grab=async function(t){await vSeek(v,Math.min(Math.max(0,t),Math.max(0,vdur-0.05)));cx.fillStyle='#fff';cx.fillRect(0,0,tw,th);cx.drawImage(v,0,0,tw,th);return cx.getImageData(0,0,tw,th).data};
+      var hist=new Uint32Array(32768),ns=Math.min(n,12),N=tw*th,step=Math.max(1,(N/25000)|0);
+      for(var i=0;i<ns;i++){
+        if(tok!==vtok)throw new Error('Đã hủy.');
+        btn.textContent='Đang phân tích màu… '+(i+1)+'/'+ns;
+        var d0=await grab(R.s+(R.e-R.s)*(i+.5)/ns);
+        for(var p=0;p<N;p+=step){var q=p*4;hist[((d0[q]>>3)<<10)|((d0[q+1]>>3)<<5)|(d0[q+2]>>3)]++}
+      }
+      var P=vPalette(hist,st.k),g=vGifNew(tw,th,P,$('vloop').value==='1'),idx=new Uint8Array(N),prevEnd=0;
+      for(var f=0;f<n;f++){
+        if(tok!==vtok)throw new Error('Đã hủy.');
+        btn.textContent='Đang tạo GIF… '+Math.round(f/n*100)+'%';
+        var d=await grab(R.s+f/st.fps);
+        if(st.dit)vMapDither(d,tw,th,P,idx);else vMapPlain(d,tw,th,P,idx);
+        var end=Math.round((f+1)*100/st.fps),delay=Math.max(2,end-prevEnd);prevEnd=end;
+        vGifAdd(g,idx,delay);
+      }
+      var blob=vGifEnd(g);
+      if(vgifUrl)URL.revokeObjectURL(vgifUrl);
+      vgifBlob=blob;vgifUrl=URL.createObjectURL(blob);
+      $('vimg').src=vgifUrl;$('vout').hidden=false;
+      $('vstat').textContent='Kết quả: '+tw+'×'+th+' px · '+n+' khung hình · '+fmtB(blob.size)+(blob.size>15*1048576?' – file khá nặng, hãy chọn chất lượng thấp hơn hoặc rút ngắn đoạn video.':'');
+      vsay('Đã tạo xong GIF. Bấm “TẢI GIF” để lưu, hoặc đổi mức chất lượng rồi tạo lại.');
+      $('vout').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }catch(e){vsay((e&&e.message)||'Có lỗi khi tạo GIF.',true)}
+    finally{vbusy=false;btn.disabled=false;btn.textContent='TẠO GIF'}
+  }
+  $('vdrop').onclick=function(){$('vfile').click()};
+  $('vdrop').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('vfile').click()}};
+  $('vfile').onchange=function(){vidLoad($('vfile').files[0]);$('vfile').value=''};
+  $('vchange').onclick=function(){if(vbusy)return;$('vfile').click()};
+  $('vgo').onclick=vGo;
+  $('vdl').onclick=function(){if(vgifBlob)savex(vsay,cleanName(vname,'video')+'.gif',vgifBlob,'Đã lưu '+cleanName(vname,'video')+'.gif')};
+  ['vpreset','vw','vfps','vcol','vdit','vstart','vend'].forEach(function(id){$(id).onchange=vInfo});
+
+  var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x','V2g'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint','video-sang-gif'];
   function route(){var i=HASH.indexOf(location.hash.replace('#','')||window.__TOOL||'');tab(i<0?0:i,true)}
   window.addEventListener('hashchange',route);
   function cleanName(s,d){var n=(s||d).split('').filter(function(ch){return '\\/:*?"<>|'.indexOf(ch)<0}).join('').replace(/\.(pdf|docx|zip|jpg|png|webp|txt|xlsx|csv)$/i,'').trim();return n||d}
@@ -969,13 +1247,14 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     {g:2,v:8,t:'Sắp xếp lại, xoay & xoá trang PDF',d:'Kéo thả hoặc dùng nút để sắp xếp trang'},
     {g:3,v:1,t:'Ảnh → PDF / Word / Đổi đuôi ảnh',d:'Ghép ảnh, nhận dạng chữ & công thức'},
     {g:3,v:2,t:'Nén ảnh',d:'Giảm MB xuống KB hàng loạt'},
-    {g:3,v:6,t:'CSV ↔ Excel',d:'Đổi qua lại, giữ tiếng Việt'}
+    {g:3,v:6,t:'CSV ↔ Excel',d:'Đổi qua lại, giữ tiếng Việt'},
+    {g:3,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'}
   ];
-  var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13],jpeg:[12,13],png:[12,13],webp:[12,13],csv:[14,6],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
+  var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13],jpeg:[12,13],png:[12,13],webp:[12,13],csv:[14,6],mp4:[15],mov:[15],webm:[15],m4v:[15],mkv:[15],ogv:[15],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
   var hfiles=[];
   function loadInto(v,f){
     if(v===1)addFiles(f);else if(v===2)caddFiles(f);else if(v===3)pdfLoad(f[0]);
-    else if(v===4)mergeAdd(f);else if(v===5)p2tLoad(f[0]);else if(v===6)sheetLoad(f[0]);else if(v===7)h2pLoad(f[0]);else if(v===8)orgLoad(f[0]);else if(v===9)o2pLoad(f[0]);else if(v===10)p2xLoad(f[0]);
+    else if(v===4)mergeAdd(f);else if(v===5)p2tLoad(f[0]);else if(v===6)sheetLoad(f[0]);else if(v===7)h2pLoad(f[0]);else if(v===8)orgLoad(f[0]);else if(v===9)o2pLoad(f[0]);else if(v===10)p2xLoad(f[0]);else if(v===11)vidLoad(f[0]);
   }
   function cardEl(i){
     var t=TOOLS[i],b=document.createElement('button');b.type='button';b.className='tc';b.style.setProperty('--gc',GN[t.g][1]);
