@@ -351,6 +351,30 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     </div>
   </div>
 </main>
+<main class="wrap" id="viewTt" hidden>
+  <div class="hero">
+    <h1>Tải video TikTok không logo – Miễn phí</h1>
+    <p>Dán link video TikTok công khai • Không cần đăng nhập • Tải file MP4 về máy</p>
+  </div>
+  <div class="bar" style="align-items:stretch">
+    <input type="text" id="ttlink" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Dán link TikTok vào đây (ví dụ https://vm.tiktok.com/...)" style="flex:1 1 280px;min-width:0">
+    <button class="btn ghost" id="ttpaste" type="button">Dán</button>
+    <button class="btn" id="ttgo" type="button">TẢI VIDEO</button>
+  </div>
+  <div id="ttmsg" role="status" style="min-height:22px;margin:10px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
+  <div id="ttout" hidden style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+    <img id="ttcover" alt="Ảnh bìa video" referrerpolicy="no-referrer" style="width:140px;max-height:250px;object-fit:cover;border-radius:12px;border:1px solid var(--line)" hidden>
+    <div style="flex:1 1 240px;min-width:0">
+      <div id="tttitle" style="font-weight:700;font-size:16px;word-break:break-word"></div>
+      <div id="ttmeta" class="hint"></div>
+      <div class="bar" style="margin-top:10px">
+        <a class="btn" id="tthd" href="#" rel="noopener">Tải video chất lượng cao</a>
+        <a class="btn ghost" id="ttsd" href="#" rel="noopener">Tải video thường</a>
+      </div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:16px">Chỉ tải video của chính bạn hoặc video bạn được phép sử dụng. Video thuộc về tác giả, hãy tôn trọng bản quyền và không đăng lại khi chưa được đồng ý. Công cụ chỉ hỗ trợ video công khai (không hỗ trợ video riêng tư hoặc bài đăng ảnh). Link bạn dán sẽ được gửi qua máy chủ trung gian để lấy video; chúng tôi không lưu video hay link.</p>
+</main>
 <main class="wrap" id="viewPdf" hidden>
   <div class="hero">
     <h1>Tách file PDF và chuyển PDF sang ảnh – Miễn phí</h1>
@@ -491,7 +515,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   </div>
 </main>
 <footer>© 2026 Tiện ích – Bộ công cụ PDF và ảnh miễn phí</footer>
-<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/tai-video-tiktok/">Tải video TikTok</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
 <div id="cropper" hidden>
   <div class="cropcard">
     <b>Kéo trong khung để di chuyển, kéo mép khung để chỉnh, kéo ngoài khung để vẽ khung mới</b>
@@ -1218,7 +1242,40 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   $('vdl').onclick=function(){if(vgifBlob)savex(vsay,cleanName(vname,'video')+'.gif',vgifBlob,'Đã lưu '+cleanName(vname,'video')+'.gif')};
   ['vpreset','vw','vfps','vcol','vdit','vstart','vend'].forEach(function(id){$(id).onchange=vInfo});
 
-  var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x','V2g'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint','video-sang-gif'];
+  /* ===== Tải video TikTok (qua máy chủ trung gian Cloudflare Worker) ===== */
+  var TT_API='https://yellow-shadow-34b3.wordai564.workers.dev',ttsay=mkSay('ttmsg'),ttBusy=false;
+  function ttGo(){
+    if(ttBusy)return;
+    var link=$('ttlink').value.trim();
+    if(!link){ttsay('Bạn chưa dán link TikTok.',true);return}
+    if(!TT_API||/^__/.test(TT_API)){ttsay('Công cụ này chưa được kết nối máy chủ. Vui lòng quay lại sau.',true);return}
+    ttBusy=true;$('ttgo').disabled=true;$('ttgo').textContent='Đang lấy video…';$('ttout').hidden=true;ttsay('');
+    fetch(TT_API.replace(/\/+$/,'')+'/info?url='+encodeURIComponent(link))
+      .then(function(r){return r.json().catch(function(){return {ok:false,error:'Máy chủ trả về dữ liệu lỗi.'}})})
+      .then(function(j){
+        if(!j.ok){ttsay(j.error||'Không lấy được video.',true);return}
+        var base=TT_API.replace(/\/+$/,'')+'/dl?url='+encodeURIComponent(link);
+        $('tttitle').textContent=j.title||'Video TikTok';
+        $('ttmeta').textContent=(j.author?'@'+j.author+' · ':'')+(j.duration?j.duration+' giây':'');
+        var im=$('ttcover');im.hidden=true;
+        if(j.cover){im.onload=function(){im.hidden=false};im.onerror=function(){im.hidden=true};im.src=j.cover}
+        $('tthd').href=base+'&q=hd';$('ttsd').href=base+'&q=sd';
+        $('tthd').hidden=!j.hasHd;
+        $('ttsd').className=j.hasHd?'btn ghost':'btn';
+        $('ttsd').textContent=j.hasHd?'Tải video thường':'Tải video (MP4)';
+        $('ttout').hidden=false;ttsay('Đã tìm thấy video. Bấm nút bên dưới để tải về.');
+      })
+      .catch(function(){ttsay('Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.',true)})
+      .then(function(){ttBusy=false;$('ttgo').disabled=false;$('ttgo').textContent='TẢI VIDEO'});
+  }
+  $('ttgo').onclick=ttGo;
+  $('ttlink').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ttGo()}};
+  $('ttpaste').onclick=function(){
+    if(!navigator.clipboard||!navigator.clipboard.readText){ttsay('Trình duyệt không cho dán tự động. Hãy bấm giữ vào ô và chọn Dán.',true);return}
+    navigator.clipboard.readText().then(function(s){$('ttlink').value=(s||'').trim();if($('ttlink').value)ttGo()},function(){ttsay('Không đọc được bộ nhớ tạm. Hãy bấm giữ vào ô và chọn Dán.',true)});
+  };
+
+  var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x','V2g','Tt'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint','video-sang-gif','tai-video-tiktok'];
   function route(){var i=HASH.indexOf(location.hash.replace('#','')||window.__TOOL||'');tab(i<0?0:i,true)}
   window.addEventListener('hashchange',route);
   function cleanName(s,d){var n=(s||d).split('').filter(function(ch){return '\\/:*?"<>|'.indexOf(ch)<0}).join('').replace(/\.(pdf|docx|zip|jpg|png|webp|txt|xlsx|csv)$/i,'').trim();return n||d}
@@ -1248,7 +1305,8 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     {g:3,v:1,t:'Ảnh → PDF / Word / Đổi đuôi ảnh',d:'Ghép ảnh, nhận dạng chữ & công thức'},
     {g:3,v:2,t:'Nén ảnh',d:'Giảm MB xuống KB hàng loạt'},
     {g:3,v:6,t:'CSV ↔ Excel',d:'Đổi qua lại, giữ tiếng Việt'},
-    {g:4,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'}
+    {g:4,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'},
+    {g:4,v:12,t:'Tải video TikTok',d:'Không logo, dán link là tải'}
   ];
   var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13],jpeg:[12,13],png:[12,13],webp:[12,13],csv:[14,6],mp4:[15],mov:[15],webm:[15],m4v:[15],mkv:[15],ogv:[15],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
   var hfiles=[];
