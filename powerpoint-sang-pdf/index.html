@@ -1244,13 +1244,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   ['vpreset','vw','vfps','vcol','vdit','vstart','vend'].forEach(function(id){$(id).onchange=vInfo});
 
   /* ===== Tải video TikTok (qua máy chủ trung gian Cloudflare Worker) ===== */
-  var TT_API='https://yellow-shadow-34b3.wordai564.workers.dev',ttsay=mkSay('ttmsg'),ttBusy=false;
+  var TT_API='https://tiktok-server-lmhe.onrender.com',ttsay=mkSay('ttmsg'),ttBusy=false;
   function ttGo(){
     if(ttBusy)return;
     var link=$('ttlink').value.trim();
     if(!link){ttsay('Bạn chưa dán link TikTok.',true);return}
     if(!TT_API||/^__/.test(TT_API)){ttsay('Công cụ này chưa được kết nối máy chủ. Vui lòng quay lại sau.',true);return}
-    $('ttdbg').textContent='';ttBusy=true;$('ttgo').disabled=true;$('ttgo').textContent='Đang lấy video…';$('ttout').hidden=true;ttsay('');
+    $('ttdbg').textContent='';ttBusy=true;$('ttgo').disabled=true;$('ttgo').textContent='Đang lấy video…';$('ttout').hidden=true;ttsay('Đang kết nối máy chủ… lần đầu có thể mất tới 1 phút, vui lòng chờ.');
     fetch(TT_API.replace(/\/+$/,'')+'/info?url='+encodeURIComponent(link))
       .then(function(r){return r.json().catch(function(){return {ok:false,error:'Máy chủ trả về dữ liệu lỗi.'}})})
       .then(function(j){
@@ -1269,6 +1269,10 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
       .catch(function(){ttsay('Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.',true)})
       .then(function(){ttBusy=false;$('ttgo').disabled=false;$('ttgo').textContent='TẢI VIDEO'});
   }
+  var ttWoke=false;
+  function ttWake(){if(ttWoke||!TT_API||/^__/.test(TT_API))return;ttWoke=true;try{fetch(TT_API.replace(/\/+$/,'')+'/',{mode:'no-cors'}).catch(function(){})}catch(e){}}
+  $('ttlink').onfocus=ttWake;$('ttpaste').addEventListener('click',ttWake);
+  if(!$('viewTt').hidden)ttWake();
   $('ttgo').onclick=ttGo;
   $('ttlink').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ttGo()}};
   $('ttpaste').onclick=function(){
