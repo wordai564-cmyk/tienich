@@ -362,6 +362,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     <button class="btn" id="ttgo" type="button">TẢI VIDEO</button>
   </div>
   <div id="ttmsg" role="status" style="min-height:22px;margin:10px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
+  <div id="ttdbg" class="hint" style="word-break:break-all;font-size:12px;opacity:.8"></div>
   <div id="ttout" hidden style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
     <img id="ttcover" alt="Ảnh bìa video" referrerpolicy="no-referrer" style="width:140px;max-height:250px;object-fit:cover;border-radius:12px;border:1px solid var(--line)" hidden>
     <div style="flex:1 1 240px;min-width:0">
@@ -1249,11 +1250,11 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     var link=$('ttlink').value.trim();
     if(!link){ttsay('Bạn chưa dán link TikTok.',true);return}
     if(!TT_API||/^__/.test(TT_API)){ttsay('Công cụ này chưa được kết nối máy chủ. Vui lòng quay lại sau.',true);return}
-    ttBusy=true;$('ttgo').disabled=true;$('ttgo').textContent='Đang lấy video…';$('ttout').hidden=true;ttsay('');
+    $('ttdbg').textContent='';ttBusy=true;$('ttgo').disabled=true;$('ttgo').textContent='Đang lấy video…';$('ttout').hidden=true;ttsay('');
     fetch(TT_API.replace(/\/+$/,'')+'/info?url='+encodeURIComponent(link))
       .then(function(r){return r.json().catch(function(){return {ok:false,error:'Máy chủ trả về dữ liệu lỗi.'}})})
       .then(function(j){
-        if(!j.ok){ttsay(j.error||'Không lấy được video.',true);return}
+        if(!j.ok){ttsay(j.error||'Không lấy được video.',true);if(j.debug)$('ttdbg').textContent='Mã lỗi kỹ thuật: '+j.debug;return}
         var base=TT_API.replace(/\/+$/,'')+'/dl?url='+encodeURIComponent(link);
         $('tttitle').textContent=j.title||'Video TikTok';
         $('ttmeta').textContent=(j.author?'@'+j.author+' · ':'')+(j.duration?j.duration+' giây':'');
