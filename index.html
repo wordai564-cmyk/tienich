@@ -124,7 +124,7 @@ function go(){__loadLibs(window.__NEED||[]);setTimeout(function(){__loadLibs(Obj
 if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TMZPHM6NK4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TMZPHM6NK4');</script>
+
 </head>
 <body>
 <header><div class="wrap"><div class="logo"><a href="/" style="color:inherit;text-decoration:none">Tiện ích</a></div><nav><span id="tabHome" role="button" tabindex="0">🏠 Tất cả công cụ</span><span class="on" id="tabConv" role="button" tabindex="0">Chuyển đổi ảnh</span><span id="tabComp" role="button" tabindex="0">Nén ảnh <b style="color:var(--brand)">(Mới)</b></span><span id="tabPdf" role="button" tabindex="0">Tách PDF <b style="color:var(--brand)">(Mới)</b></span></nav></div></header>
@@ -516,7 +516,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   </div>
 </main>
 <footer>© 2026 Tiện ích – Bộ công cụ PDF và ảnh miễn phí</footer>
-<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/tai-video-tiktok/">Tải video TikTok</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/anh-sang-van-ban/">Ảnh sang văn bản (OCR)</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/tai-video-tiktok/">Tải video TikTok</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
 <div id="cropper" hidden>
   <div class="cropcard">
     <b>Kéo trong khung để di chuyển, kéo mép khung để chỉnh, kéo ngoài khung để vẽ khung mới</b>
@@ -645,8 +645,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     $('modeLbl').hidden=!(f==='pdf'||f==='docx');
     $('go').textContent={pdf:'TẢI FILE PDF',docx:'TẢI FILE WORD',jpg:'TẢI ẢNH JPG',png:'TẢI ẢNH PNG',webp:'TẢI ẢNH WEBP',ocr:'NHẬN DẠNG CHỮ'}[f];
   }
-  function noteOcr(){if($('fmt').value==='ocr'&&aiNote){say(aiNote);aiShown=true}else if(aiShown){say('');aiShown=false}}
-  $('fmt').onchange=function(){syncFmt();noteOcr()};syncFmt();
+  $('fmt').onchange=syncFmt;syncFmt();
 
   function toBlob(c,type,q){return new Promise(function(r){c.toBlob(r,type,q)})}
   async function renderItem(it,type){
@@ -708,18 +707,18 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
 
   async function buildOther(fmt){return fmt==='docx'?buildDocx():buildImages(fmt)}
 
-  var sample=null,limImg=null,ctl=null,ocrPages=[],aiNote='',aiShown=false;
+  var sample=null,limImg=null,ctl=null,ocrPages=[],local=false,tessW=null,tessLib=null,ocrCur={i:0,n:1};
   function hideOcr(){var o=$('fmt').querySelector('option[value=ocr]');if(o)o.remove();syncFmt()}
   if(window.claude&&claude.use){
     claude.use('sample').then(async function(s){
       var l=s&&await s.limits();
       if(!l||!l.images)throw 0;
       sample=s;limImg=l.images;
-    }).catch(useServerOcr);
-  }else useServerOcr();
+    }).catch(useLocalOcr);
+  }else useLocalOcr();
 
   var PROMPT='Hãy chép lại CHÍNH XÁC toàn bộ chữ nhìn thấy trong ảnh (nhận dạng chữ). Quy tắc: giữ nguyên ngôn ngữ gốc, đầy đủ dấu tiếng Việt, chính tả, dấu câu và cách xuống dòng; mọi công thức toán, ký hiệu, chỉ số trên và chỉ số dưới phải viết bằng LaTeX đặt giữa hai dấu $ (công thức đứng riêng một dòng thì đặt giữa $$ và $$), ví dụ $y=C_1e^{2x}+C_2e^{-3x}$, $y^{\\prime\\prime}-7y^{\\prime}+6y=0$, $\\frac{a}{b}$, còn chữ thường để ngoài dấu $; chữ viết tay có thể khó đọc (ví dụ chữ Ch viết hoa dễ nhầm với Th, dấu hỏi dễ nhầm dấu sắc): hãy đọc kỹ từng từ rồi dựa vào ngữ cảnh cả câu để chọn từ tiếng Việt đúng nghĩa nhất, nhưng không tự ý sửa lỗi chính tả mà người viết đã viết sai một cách rõ ràng; không dịch, không tóm tắt, không thêm lời giải thích hay định dạng markdown; với bảng thì chép từng hàng, các ô cách nhau bằng một ký tự Tab; chữ không đọc được thì ghi [?]; nếu ảnh không có chữ thì chỉ trả về đúng một dòng: [Không có chữ]. Hình vẽ, sơ đồ, đồ thị, hình học (ví dụ hình tam giác) KHÔNG chép thành chữ: các nhãn nằm bên trong hình (tên đỉnh, độ dài cạnh...) cũng không chép. Tại đúng vị trí hình trong thứ tự đọc, viết một dòng riêng [HÌNH 1], [HÌNH 2]... Cuối cùng, thêm dòng @@HINH@@ rồi một mảng JSON các khung hình theo đúng thứ tự, mỗi khung dạng [x1,y1,x2,y2] với toạ độ từ 0 đến 1000 tính theo chiều rộng và chiều cao ảnh (góc trên trái là 0,0); khung phải bao trọn toàn bộ hình, kể cả mọi nhãn sát mép (tên đỉnh, chữ ghi cạnh) và chừa lề rộng hơn một chút mỗi phía; mỗi hình riêng biệt (ví dụ mỗi tam giác) là một khung riêng, không được bỏ sót hình nào; nếu không có hình thì không viết dòng @@HINH@@. Chỉ trả về nội dung đã chép.';
-  var OCR_ERR={network:'Không kết nối được máy chủ nhận dạng. Hãy kiểm tra mạng rồi thử lại.',server_error:'Máy chủ nhận dạng đang gặp sự cố, hãy thử lại sau ít phút.',daily_limit:'Hôm nay máy chủ đã hết lượt nhận dạng miễn phí. Vui lòng quay lại vào ngày mai.',busy:'Máy chủ đang bận, hãy thử lại sau ít giây.',no_credit:'Máy chủ nhận dạng đã hết hạn mức, vui lòng báo chủ web.',not_granted:'Bạn chưa cho phép dùng Claude để nhận dạng chữ.',rate_limited:'Đã gửi quá nhiều yêu cầu hoặc hết hạn mức. Vui lòng thử lại sau.',image_rejected:'Một ảnh không đọc được hoặc quá lớn.',refused:'AI không thể đọc hoặc chép lại nội dung của ảnh này.',empty_completion:'Không nhận dạng được chữ trong ảnh.',session_expired:'Phiên đăng nhập đã hết hạn, hãy đăng nhập lại Claude.'};
+  var OCR_ERR={tess_load:'Không tải được bộ nhận dạng chữ. Hãy kiểm tra mạng rồi thử lại.',tess_init:'Không tải được dữ liệu tiếng Việt cho bộ nhận dạng. Hãy kiểm tra mạng rồi thử lại.',tess_run:'Có lỗi khi nhận dạng ảnh này. Hãy thử ảnh rõ hơn.',not_granted:'Bạn chưa cho phép dùng Claude để nhận dạng chữ.',rate_limited:'Đã gửi quá nhiều yêu cầu hoặc hết hạn mức. Vui lòng thử lại sau.',image_rejected:'Một ảnh không đọc được hoặc quá lớn.',refused:'Claude không thể đọc nội dung của ảnh này.',empty_completion:'Không nhận dạng được chữ trong ảnh.',session_expired:'Phiên đăng nhập đã hết hạn, hãy đăng nhập lại Claude.'};
 
   function fileBase(){var n=($('name').value||'tai-lieu').split('').filter(function(ch){return '\\/:*?"<>|'.indexOf(ch)<0}).join('').replace(/\.(pdf|docx|zip|jpg|png|webp|txt)$/i,'').trim();return n||'tai-lieu'}
   async function saveOut(name,data,okMsg){
@@ -729,39 +728,149 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   }
 
 
-  /* ===== Nhận dạng chữ + công thức bằng AI qua máy chủ trung gian (Gemini, gói miễn phí) ===== */
-  function ocrApi(){return 'https://tiktok-server-lmhe.onrender.com'.replace(/\/+$/,'')}
-  function mkErr(code,detail){var e=new Error(code);e.code=code;if(detail)e.detail=String(detail).slice(0,120);return e}
-  function serverSample(){
-    return async function(prompt,opts){
-      opts=opts||{};
-      var b=opts.images&&opts.images[0];
-      if(!b)throw mkErr('image_rejected');
-      var fd=new FormData();
-      fd.append('image',b,'page.jpg');fd.append('kind',opts.kind||'ocr');
-      if(opts.n)fd.append('n',String(opts.n));
-      var r;
-      try{r=await fetch(ocrApi()+'/ocr',{method:'POST',body:fd,signal:opts.signal})}
-      catch(e){throw mkErr(e&&e.name==='AbortError'?'cancelled':'network')}
-      var j=null;try{j=await r.json()}catch(e){}
-      if(!r.ok||!j||!j.ok){
-        var c=(j&&j.code)||(r.status===429?'rate_limited':r.status===413?'image_rejected':'server_error');
-        throw mkErr(c,j&&j.detail);
-      }
-      return {text:j.text||''};
-    };
-  }
-  function useServerOcr(){
-    var api=ocrApi();if(!api||/^__/.test(api)){hideOcr();return}
-    sample=serverSample();limImg={maxInputBytes:3000000};
-    aiNote='Lưu ý: ảnh sẽ được gửi tới máy chủ AI của Google (gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm). Đừng dùng cho ảnh có thông tin cá nhân hoặc nhạy cảm. Lần đầu máy chủ có thể cần tới 1 phút để khởi động.';
+  /* ===== Nhận dạng chữ miễn phí ngay trên máy (Tesseract.js, tiếng Việt) ===== */
+  function useLocalOcr(){
+    local=true;
     var o=$('fmt').querySelector('option[value=ocr]');
-    if(o)o.textContent='Nhận dạng chữ + công thức bằng AI (miễn phí) → Word / PDF / TXT';
-    try{fetch(api+'/',{mode:'no-cors'}).catch(function(){})}catch(e){}
+    if(o)o.textContent='Nhận dạng chữ (OCR miễn phí, chạy trên máy) → Word / PDF / TXT';
     syncFmt();
+  }
+  function mkErr(code,detail){var e=new Error(code);e.code=code;if(detail)e.detail=String(detail).slice(0,120);return e}
+  var OCR_BASE=(location.protocol==='http:'||location.protocol==='https:')?location.origin+'/ocr':'';
+  var OCR_TO=window.__OCR_TO||[40000,90000],tessP=null,tessReady=false;
+  function addScript(src,ms){
+    return new Promise(function(res,rej){
+      var s=document.createElement('script'),t=setTimeout(function(){s.remove();rej(new Error('timeout'))},ms);
+      s.src=src;s.async=true;
+      s.onload=function(){clearTimeout(t);res()};
+      s.onerror=function(){clearTimeout(t);s.remove();rej(new Error('load'))};
+      document.head.appendChild(s);
+    });
+  }
+  /* Ưu tiên file đặt ngay trên website (nhanh, ổn định), không có thì mới dùng CDN */
+  function loadTess(){
+    if(window.Tesseract)return Promise.resolve();
+    if(tessLib)return tessLib;
+    var srcs=[];
+    if(OCR_BASE)srcs.push(OCR_BASE+'/tesseract.min.js');
+    srcs.push('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    tessLib=(async function(){
+      for(var i=0;i<srcs.length;i++){try{await addScript(srcs[i],25000);if(window.Tesseract)return}catch(e){}}
+      throw mkErr('tess_load');
+    })().catch(function(e){tessLib=null;throw e});
+    return tessLib;
+  }
+  function tessLog(m){
+    if(!m||!m.status)return;
+    var p=Math.round((m.progress||0)*100);
+    if(m.status==='recognizing text'){say('Đang nhận dạng chữ… ảnh '+(ocrCur.i+1)+'/'+ocrCur.n+' – '+p+'%');return}
+    if(tessReady)return;
+    if(m.status==='loading language traineddata')say('Đang tải dữ liệu tiếng Việt… '+p+'% (chỉ lần đầu, những lần sau sẽ nhanh hơn)');
+    else if(m.status==='loading tesseract core')say('Đang tải bộ nhận dạng chữ… (lần đầu mất vài giây)');
+    else if(/^initializ/.test(m.status))say('Đang khởi động bộ nhận dạng…');
+  }
+  function getTessWorker(){
+    if(tessW)return Promise.resolve(tessW);
+    if(tessP)return tessP;
+    tessP=(async function(){
+      await loadTess();
+      var tries=[];
+      if(OCR_BASE)tries.push({workerPath:OCR_BASE+'/worker.min.js',corePath:OCR_BASE,langPath:OCR_BASE});
+      tries.push({});
+      var w=null,err=null;
+      for(var k=0;k<tries.length&&!w;k++){
+        var p=Tesseract.createWorker('vie',1,Object.assign({logger:tessLog},tries[k])),to;
+        try{
+          w=await Promise.race([p,new Promise(function(_,rej){to=setTimeout(function(){rej(new Error('timeout'))},OCR_TO[Math.min(k,OCR_TO.length-1)])})]);
+        }catch(e){err=e;w=null;p.then(function(x){x.terminate()},function(){})}
+        clearTimeout(to);
+      }
+      if(!w)throw mkErr('tess_init',err&&err.message);
+      try{await w.setParameters({tessedit_pageseg_mode:'3',user_defined_dpi:'300'})}catch(e){}
+      tessW=w;tessReady=true;return w;
+    })().catch(function(e){tessP=null;throw e});
+    return tessP;
+  }
+  /* Tải sẵn bộ nhận dạng ngay khi người dùng vào công cụ OCR, để lúc bấm nút là chạy luôn */
+  function tessWarmUp(){
+    if(!local||tessReady||tessP)return;
+    say('Đang chuẩn bị bộ nhận dạng chữ tiếng Việt…');
+    getTessWorker().then(function(){if(!ctl||ctl.signal.aborted||$('stop').hidden)say('Bộ nhận dạng đã sẵn sàng, hãy chọn ảnh rồi bấm “Nhận dạng chữ”.')}).catch(function(){say('Chưa tải được bộ nhận dạng chữ. Hãy kiểm tra mạng, nó sẽ thử lại khi bạn bấm nhận dạng.',true)});
+  }
+  /* Khử bóng đổ / ánh sáng không đều: ước lượng nền ở độ phân giải thấp rồi chia ảnh cho nền */
+  function boxBlur(src,dst,w,h,r){
+    var tmp=new Float32Array(w*h),x,y,i,s,n;
+    for(y=0;y<h;y++){for(x=0;x<w;x++){s=0;n=0;for(i=Math.max(0,x-r);i<=Math.min(w-1,x+r);i++){s+=src[y*w+i];n++}tmp[y*w+x]=s/n}}
+    for(x=0;x<w;x++){for(y=0;y<h;y++){s=0;n=0;for(i=Math.max(0,y-r);i<=Math.min(h-1,y+r);i++){s+=tmp[i*w+x];n++}dst[y*w+x]=s/n}}
+  }
+  function bgNorm(g8,w,h){
+    var sw=Math.max(8,Math.floor(w/8)),sh=Math.max(8,Math.floor(h/8)),sm=new Uint8Array(sw*sh),tm=new Uint8Array(sw*sh),bg=new Float32Array(sw*sh),x,y,i,j,s,m,r=4;
+    for(y=0;y<sh;y++){var y0=Math.floor(y*h/sh),y1=Math.max(y0+1,Math.floor((y+1)*h/sh));
+      for(x=0;x<sw;x++){var x0=Math.floor(x*w/sw),x1=Math.max(x0+1,Math.floor((x+1)*w/sw));s=0;
+        for(j=y0;j<y1;j++){var o=j*w;for(i=x0;i<x1;i++)s+=g8[o+i]}
+        sm[y*sw+x]=Math.round(s/((y1-y0)*(x1-x0)))}}
+    for(y=0;y<sh;y++)for(x=0;x<sw;x++){m=0;for(i=Math.max(0,x-r);i<=Math.min(sw-1,x+r);i++)if(sm[y*sw+i]>m)m=sm[y*sw+i];tm[y*sw+x]=m}
+    for(y=0;y<sh;y++)for(x=0;x<sw;x++){m=0;for(j=Math.max(0,y-r);j<=Math.min(sh-1,y+r);j++)if(tm[j*sw+x]>m)m=tm[j*sw+x];sm[y*sw+x]=m}
+    boxBlur(sm,bg,sw,sh,4);
+    var ix0=new Int32Array(w),ix1=new Int32Array(w),fx=new Float32Array(w),f;
+    for(x=0;x<w;x++){f=(x+.5)*sw/w-.5;var i0=Math.floor(f);fx[x]=f-i0;ix0[x]=Math.min(sw-1,Math.max(0,i0));ix1[x]=Math.min(sw-1,Math.max(0,i0+1))}
+    for(y=0;y<h;y++){
+      f=(y+.5)*sh/h-.5;var j0=Math.floor(f),fy=f-j0,ra=Math.min(sh-1,Math.max(0,j0))*sw,rb=Math.min(sh-1,Math.max(0,j0+1))*sw,o2=y*w;
+      for(x=0;x<w;x++){
+        var top=bg[ra+ix0[x]]*(1-fx[x])+bg[ra+ix1[x]]*fx[x],bot=bg[rb+ix0[x]]*(1-fx[x])+bg[rb+ix1[x]]*fx[x],b=top*(1-fy)+bot*fy,v=g8[o2+x]/(b<1?1:b)*255;
+        g8[o2+x]=v>255?255:v;
+      }
+    }
+  }
+  /* Tiền xử lý: xám → kéo giãn tương phản → khử bóng đổ. KHÔNG phóng to ảnh (phóng to làm chữ mờ, đọc sai và chậm hơn);
+     ảnh quá lớn thì thu nhỏ về ~1800px cho nhanh. */
+  function tessPrep(c0){
+    var W0=c0.width,H0=c0.height,long=Math.max(W0,H0),k=long>2200?1800/long:(long<900?1.5:1);
+    var w=Math.max(1,Math.round(W0*k)),h=Math.max(1,Math.round(H0*k));
+    var c=document.createElement('canvas');c.width=w;c.height=h;
+    var x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
+    x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(c0,0,0,w,h);
+    var d=x.getImageData(0,0,w,h),a=d.data,N=w*h,g8=new Uint8Array(N),hist=new Uint32Array(256),i,p,g;
+    for(i=0,p=0;i<N;i++,p+=4){g=(a[p]*299+a[p+1]*587+a[p+2]*114)/1000|0;g8[i]=g;hist[g]++}
+    var lo=0,hi=255,acc=0;
+    for(i=0;i<256;i++){acc+=hist[i];if(acc>=N*0.01){lo=i;break}}
+    acc=0;for(i=255;i>=0;i--){acc+=hist[i];if(acc>=N*0.01){hi=i;break}}
+    if(hi-lo>40){var sc=255/(hi-lo);for(i=0;i<N;i++){g=(g8[i]-lo)*sc;g8[i]=g<0?0:g>255?255:g}}
+    bgNorm(g8,w,h);
+    for(i=0,p=0;i<N;i++,p+=4){a[p]=a[p+1]=a[p+2]=g8[i];a[p+3]=255}
+    x.putImageData(d,0,0);return c;
+  }
+  /* Gộp các dòng bị ngắt giữa chừng thành đoạn văn; tiêu đề, mục đánh số, dòng ngắn giữ nguyên */
+  function tessClean(d){
+    var L=(d.lines||[]).filter(function(l){return l&&String(l.text||'').trim()});
+    if(!L.length)return String(d.text||'').normalize('NFC').split('\n').map(function(s){return s.trim()}).filter(Boolean).join('\n');
+    var maxX=0,minX=1e9;
+    L.forEach(function(l){maxX=Math.max(maxX,l.bbox.x1);minX=Math.min(minX,l.bbox.x0)});
+    var W=Math.max(1,maxX-minX),paras=[],cur=null,prev=null;
+    L.forEach(function(l){
+      var t=String(l.text).replace(/\s+/g,' ').trim().normalize('NFC');
+      var join=prev&&cur!==null&&(prev.bbox.x1>=maxX-W*0.08)&&Math.abs(l.bbox.x0-prev.bbox.x0)<=W*0.06&&!/[.!?:;…]$/.test(cur)&&!/^[-•*\d]+[.)]?\s/.test(t);
+      if(join)cur+=' '+t;else{if(cur!==null)paras.push(cur);cur=t}
+      prev=l;
+    });
+    if(cur!==null)paras.push(cur);
+    return paras.join('\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  }
+  async function tessImage(it){
+    var c0=await renderItem(it,'image/jpeg'),c=tessPrep(c0);c0.width=c0.height=1;
+    var w=await getTessWorker();
+    if(!ctl._h){ctl._h=1;ctl.signal.addEventListener('abort',function(){var x=tessW;tessW=null;tessP=null;tessReady=false;if(x)x.terminate()})}
+    if(ctl.signal.aborted)throw mkErr('cancelled');
+    var r;
+    try{r=await w.recognize(c)}
+    catch(e){if(ctl.signal.aborted||!tessW)throw mkErr('cancelled');throw mkErr('tess_run',e&&e.message)}
+    c.width=c.height=1;
+    var txt=tessClean(r.data);
+    return {text:txt||'[Không có chữ]',figs:[],orig:null};
   }
 
   async function ocrImage(it){
+    if(!sample)return tessImage(it);
     var c0=await renderItem(it,'image/jpeg'),b=null,sizes=[2600,1800,1200];
     for(var s=0;s<sizes.length;s++){
       var k=Math.min(1,sizes[s]/Math.max(c0.width,c0.height)),c=document.createElement('canvas');
@@ -771,7 +880,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
       if(!limImg||b.size<=limImg.maxInputBytes)break;
     }
     
-    var r=await sample(PROMPT,{images:[b],signal:ctl.signal,modelTier:'complex',kind:'ocr'});
+    var r=await sample(PROMPT,{images:[b],signal:ctl.signal,modelTier:'complex'});
     var t=r.text.replace(/^```[a-z]*\n?/i,'').replace(/\n?```\s*$/,''),parts=t.split('@@HINH@@'),boxes=[],figs=[];
     if(parts[1]){try{boxes=JSON.parse(parts[1].replace(/```[a-z]*/gi,'').trim())}catch(e){boxes=[]}}
     var nm=(parts[0].match(/\[HÌNH\s*\d+\]/g)||[]).length;
@@ -808,7 +917,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     }
     var b=await toBlob(c,'image/jpeg',.9);c.width=c.height=1;
     var q='Ảnh này được vẽ chồng một lưới tọa độ màu tím: các đường chia mỗi 10% và số từ 0 đến 100 ghi ở các mép và giữa ảnh (trục ngang x tăng từ trái sang phải, trục dọc y tăng từ trên xuống dưới). Hãy tìm đúng '+n+' hình vẽ (hình học, sơ đồ, đồ thị, minh họa; KHÔNG phải công thức hay chữ) và cho khung bao quanh từng hình, sắp xếp theo vị trí từ trên xuống dưới (hình có cạnh trên cao hơn đứng trước). Mỗi khung phải bao trọn mọi nét vẽ và các nhãn chữ gắn liền với hình (tên đỉnh, chữ ghi cạnh) nhưng KHÔNG lấn sang công thức hay chữ ở cạnh. Hãy đọc tọa độ từ lưới thật cẩn thận, ước lượng đến 1%. Chỉ trả về một mảng JSON dạng [[x1,y1,x2,y2],...] với giá trị từ 0 đến 100, không giải thích.';
-    var r=await sample(q,{images:[b],signal:ctl.signal,modelTier:'complex',kind:'boxes',n:n});
+    var r=await sample(q,{images:[b],signal:ctl.signal,modelTier:'complex'});
     var t=r.text.replace(/```[a-z]*/gi,''),a=t.indexOf('['),z=t.lastIndexOf(']');
     if(a<0||z<=a)return null;
     var arr=JSON.parse(t.slice(a,z+1));
@@ -820,15 +929,15 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   }
 
   async function runOcr(){
-    if(!sample){say('Tính năng nhận dạng chữ chưa dùng được trên trình duyệt này.',true);return}
+    if(!sample&&!local){say('Tính năng nhận dạng chữ chưa dùng được trên trình duyệt này.',true);return}
     ctl=new AbortController();$('stop').hidden=false;$('ocr').hidden=true;ocrPages=[];
     try{
       for(var i=0;i<items.length;i++){
-        say('Đang nhận dạng chữ… ảnh '+(i+1)+'/'+items.length+' (mỗi ảnh có thể mất vài chục giây)');
+        ocrCur.i=i;ocrCur.n=items.length;say('Đang nhận dạng chữ… ảnh '+(i+1)+'/'+items.length+(sample?' (mỗi ảnh có thể mất vài chục giây)':''));
         var res=await ocrImage(items[i]),text=res.text;
         ocrPages.push({thumb:items[i].thumb,rot:items[i].rot,text:text,figs:res.figs,orig:res.orig});
       }
-      say('Xong. Hãy đối chiếu và sửa văn bản bên dưới.');
+      say(sample?'Xong. Hãy đối chiếu và sửa văn bản bên dưới.':'Xong. Hãy đối chiếu kỹ chữ có dấu và sửa văn bản bên dưới. Công thức toán thường nhận dạng chưa chính xác: bạn có thể gõ lại dạng $x^2$ hoặc $\\frac{a}{b}$ để chuyển thành công thức Word.');
     }catch(e){
       if(e&&e.code==='cancelled')say('Đã dừng nhận dạng.');
       else say((OCR_ERR[e&&e.code]||'Có lỗi khi nhận dạng chữ. Vui lòng thử lại.')+(e&&e.detail?' ['+e.detail+']':''),true);
@@ -1278,7 +1387,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   ['vpreset','vw','vfps','vcol','vdit','vstart','vend'].forEach(function(id){$(id).onchange=vInfo});
 
   /* ===== Tải video TikTok (qua máy chủ trung gian Cloudflare Worker) ===== */
-  var TT_API='https://tiktok-server-lmhe.onrender.com',ttsay=mkSay('ttmsg'),ttBusy=false;
+  var TT_API='',ttsay=mkSay('ttmsg'),ttBusy=false;
   function ttGo(){
     if(ttBusy)return;
     var link=$('ttlink').value.trim();
@@ -1315,7 +1424,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   };
 
   var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x','V2g','Tt'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint','video-sang-gif','tai-video-tiktok'];
-  function route(){var i=HASH.indexOf(location.hash.replace('#','')||window.__TOOL||'');tab(i<0?0:i,true)}
+  function route(){var h=location.hash.replace('#','')||window.__TOOL||'';if(h==='anh-sang-van-ban'){convMode('ocr');h='anh-sang-pdf'}var i=HASH.indexOf(h);tab(i<0?0:i,true)}
   window.addEventListener('hashchange',route);
   function cleanName(s,d){var n=(s||d).split('').filter(function(ch){return '\\/:*?"<>|'.indexOf(ch)<0}).join('').replace(/\.(pdf|docx|zip|jpg|png|webp|txt|xlsx|csv)$/i,'').trim();return n||d}
   function mkSay(id){return function(t,err){var m=$(id);m.textContent=t||'';m.className=err?'err':''}}
@@ -1341,13 +1450,14 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     {g:2,v:4,t:'Gộp nhiều file PDF',d:'Sắp thứ tự rồi gộp thành 1 file'},
     {g:2,v:3,t:'Tách trang / Cắt file PDF',d:'Chọn trang cần lấy, tách riêng từng trang'},
     {g:2,v:8,t:'Sắp xếp lại, xoay & xoá trang PDF',d:'Kéo thả hoặc dùng nút để sắp xếp trang'},
-    {g:3,v:1,t:'Ảnh → PDF / Word / Đổi đuôi ảnh',d:'Ghép ảnh, nhận dạng chữ & công thức'},
+    {g:3,v:1,cm:'conv',t:'Ảnh → PDF / Word / Đổi đuôi ảnh',d:'Ghép nhiều ảnh, xoay, xuất PDF / Word / ZIP'},
     {g:3,v:2,t:'Nén ảnh',d:'Giảm MB xuống KB hàng loạt'},
     {g:3,v:6,t:'CSV ↔ Excel',d:'Đổi qua lại, giữ tiếng Việt'},
     {g:4,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'},
-    {g:4,v:12,t:'Tải video TikTok',d:'Không logo, dán link là tải'}
+    {g:4,v:12,t:'Tải video TikTok',d:'Không logo, dán link là tải'},
+    {g:3,v:1,cm:'ocr',t:'Ảnh → Văn bản (OCR)',d:'Lấy chữ tiếng Việt từ ảnh chụp, sửa rồi tải Word / PDF / TXT'}
   ];
-  var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13],jpeg:[12,13],png:[12,13],webp:[12,13],csv:[14,6],mp4:[15],mov:[15],webm:[15],m4v:[15],mkv:[15],ogv:[15],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
+  var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13,17],jpeg:[12,13,17],png:[12,13,17],webp:[12,13,17],csv:[14,6],mp4:[15],mov:[15],webm:[15],m4v:[15],mkv:[15],ogv:[15],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
   var hfiles=[];
   function loadInto(v,f){
     if(v===1)addFiles(f);else if(v===2)caddFiles(f);else if(v===3)pdfLoad(f[0]);
@@ -1359,7 +1469,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     if(t.s){var em=document.createElement('em');em.textContent=t.s===1?'Cần máy chủ':'Sắp có';n.appendChild(em);b.disabled=true}
     var d=document.createElement('span');d.textContent=t.d||'';
     b.appendChild(n);b.appendChild(d);
-    if(!t.s)b.onclick=function(){tab(t.v);if(t.mode)$('xmode').value=t.mode;if(hfiles.length&&!$('hsug').hidden)loadInto(t.v,hfiles)};
+    if(!t.s)b.onclick=function(){tab(t.v);if(t.mode)$('xmode').value=t.mode;if(t.cm)convMode(t.cm);if(hfiles.length&&!$('hsug').hidden)loadInto(t.v,hfiles)};
     return b;
   }
   function hHandle(fs){
@@ -2354,6 +2464,26 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     return {blob:doc.output('blob'),pv:pv,n:slides.length};
   }
 
+  /* Hai công cụ khác nhau dùng chung màn hình chọn ảnh: "Ảnh → PDF / Word / đổi đuôi" và "Ảnh → Văn bản (OCR)" */
+  var convM='conv',FMT_ALL=null,CONV_TXT=null;
+  function convMode(m){
+    var f=$('fmt'),h1=document.querySelector('#viewConv h1'),sub=document.querySelector('#viewConv .hero p');
+    if(!FMT_ALL)FMT_ALL=Array.prototype.map.call(f.options,function(o){return {v:o.value,t:o.textContent}});
+    if(!CONV_TXT)CONV_TXT={h1:h1.textContent,sub:sub.textContent};
+    var opts=FMT_ALL.filter(function(o){return m==='ocr'?o.v==='ocr':o.v!=='ocr'});
+    if(!opts.length){opts=FMT_ALL;m='conv'}
+    convM=m;f.textContent='';
+    opts.forEach(function(o){var e=document.createElement('option');e.value=o.v;e.textContent=o.t;f.appendChild(e)});
+    f.value=opts[0].v;
+    f.parentNode.hidden=(m==='ocr');
+    h1.textContent=m==='ocr'?'Ảnh sang văn bản (OCR) – Miễn phí, chạy trên máy':CONV_TXT.h1;
+    sub.textContent=m==='ocr'?'Lấy chữ tiếng Việt từ ảnh chụp, ảnh scan • Sửa lại rồi tải Word / PDF / TXT • Ảnh không rời khỏi máy':CONV_TXT.sub;
+    syncFmt();
+    if(m==='ocr')tessWarmUp();
+  }
+  window.__convMode=convMode;
+
+  convMode('conv');
   route();
 
   var BS=String.fromCharCode(92);
@@ -2582,6 +2712,6 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   };
 })();
 </script>
-<script>(function(){var c=window.__PAGE||{};if(c.mode){var s=document.getElementById('xmode');if(s)s.value=c.mode}if(c.h1){var h=document.querySelector('main:not([hidden]) h1');if(h)h.textContent=c.h1}})();</script><noscript><p style="text-align:center;padding:20px">Trang cần bật JavaScript để chạy công cụ.</p></noscript>
+<script>(function(){var c=window.__PAGE||{};if(c.mode==='ocr'||c.mode==='conv'){if(window.__convMode)window.__convMode(c.mode)}else if(c.mode){var s=document.getElementById('xmode');if(s)s.value=c.mode}if(c.h1){var h=document.querySelector('main:not([hidden]) h1');if(h)h.textContent=c.h1}})();</script><noscript><p style="text-align:center;padding:20px">Trang cần bật JavaScript để chạy công cụ.</p></noscript>
 </body>
 </html>
