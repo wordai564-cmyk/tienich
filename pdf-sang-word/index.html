@@ -730,7 +730,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
 
 
   /* ===== Nhận dạng chữ + công thức bằng AI qua máy chủ trung gian (Gemini, gói miễn phí) ===== */
-  function ocrApi(){return 'https://tiktok-server-lmhe.onrender.com'.replace(/\/+$/,'')}
+  function ocrApi(){return 'https://tiktok-server-1-t0t0.onrender.com'.replace(/\/+$/,'')}
   function mkErr(code,detail){var e=new Error(code);e.code=code;if(detail)e.detail=String(detail).slice(0,120);return e}
   function serverSample(){
     return async function(prompt,opts){
@@ -1278,7 +1278,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   ['vpreset','vw','vfps','vcol','vdit','vstart','vend'].forEach(function(id){$(id).onchange=vInfo});
 
   /* ===== Tải video TikTok (qua máy chủ trung gian Cloudflare Worker) ===== */
-  var TT_API='https://tiktok-server-lmhe.onrender.com',ttsay=mkSay('ttmsg'),ttBusy=false;
+  var TT_API='https://tiktok-server-1-t0t0.onrender.com',ttsay=mkSay('ttmsg'),ttBusy=false;
   function ttGo(){
     if(ttBusy)return;
     var link=$('ttlink').value.trim();
