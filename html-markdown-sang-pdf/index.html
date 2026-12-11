@@ -118,9 +118,9 @@ nav{flex-wrap:wrap}
 <script>window.__TOOL="html-markdown-sang-pdf";window.__NEED=["marked"];window.__PAGE={"h1": null, "mode": null};</script>
 <script>
 (function(){
-var L={"pdfjs": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "pdfworker": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", "pdflib": "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js", "xlsx": "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", "marked": "https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js", "mammoth": "https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js", "pptx": "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"},done={};
+var L={"pdfjs": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "pdfworker": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", "pdflib": "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js", "xlsx": "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", "marked": "https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js", "mammoth": "https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js", "pptx": "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js", "mathjax": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"},done={};
 window.__loadLibs=function(names){names.forEach(function(n){if(!L[n]||done[n])return;done[n]=1;var s=document.createElement('script');s.src=L[n];s.async=true;document.head.appendChild(s)})};
-function go(){__loadLibs(window.__NEED||[]);setTimeout(function(){__loadLibs(Object.keys(L))},(window.__NEED&&window.__NEED.length)?4000:2000)}
+function go(){__loadLibs(window.__NEED||[]);setTimeout(function(){__loadLibs(Object.keys(L).filter(function(n){return n!=='mathjax'}))},(window.__NEED&&window.__NEED.length)?4000:2000)}
 if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
 </script>
@@ -528,6 +528,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'local'},startup:{typeset:false}};</script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -718,7 +719,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     }).catch(useServerOcr);
   }else useServerOcr();
 
-  var PROMPT='Hãy chép lại CHÍNH XÁC toàn bộ chữ nhìn thấy trong ảnh (nhận dạng chữ). Quy tắc: giữ nguyên ngôn ngữ gốc, đầy đủ dấu tiếng Việt, chính tả, dấu câu và cách xuống dòng; mọi công thức toán, ký hiệu, chỉ số trên và chỉ số dưới phải viết bằng LaTeX đặt giữa hai dấu $ (công thức đứng riêng một dòng thì đặt giữa $$ và $$), ví dụ $y=C_1e^{2x}+C_2e^{-3x}$, $y^{\\prime\\prime}-7y^{\\prime}+6y=0$, $\\frac{a}{b}$, còn chữ thường để ngoài dấu $; chữ viết tay có thể khó đọc (ví dụ chữ Ch viết hoa dễ nhầm với Th, dấu hỏi dễ nhầm dấu sắc): hãy đọc kỹ từng từ rồi dựa vào ngữ cảnh cả câu để chọn từ tiếng Việt đúng nghĩa nhất, nhưng không tự ý sửa lỗi chính tả mà người viết đã viết sai một cách rõ ràng; không dịch, không tóm tắt, không thêm lời giải thích hay định dạng markdown; với bảng thì chép từng hàng, các ô cách nhau bằng một ký tự Tab; chữ không đọc được thì ghi [?]; nếu ảnh không có chữ thì chỉ trả về đúng một dòng: [Không có chữ]. Hình vẽ, sơ đồ, đồ thị, hình học (ví dụ hình tam giác) KHÔNG chép thành chữ: các nhãn nằm bên trong hình (tên đỉnh, độ dài cạnh...) cũng không chép. Tại đúng vị trí hình trong thứ tự đọc, viết một dòng riêng [HÌNH 1], [HÌNH 2]... Cuối cùng, thêm dòng @@HINH@@ rồi một mảng JSON các khung hình theo đúng thứ tự, mỗi khung dạng [x1,y1,x2,y2] với toạ độ từ 0 đến 1000 tính theo chiều rộng và chiều cao ảnh (góc trên trái là 0,0); khung phải bao trọn toàn bộ hình, kể cả mọi nhãn sát mép (tên đỉnh, chữ ghi cạnh) và chừa lề rộng hơn một chút mỗi phía; mỗi hình riêng biệt (ví dụ mỗi tam giác) là một khung riêng, không được bỏ sót hình nào; nếu không có hình thì không viết dòng @@HINH@@. Chỉ trả về nội dung đã chép.';
+  var PROMPT="Hãy chép lại CHÍNH XÁC toàn bộ chữ nhìn thấy trong ảnh (nhận dạng chữ). Quy tắc: giữ nguyên ngôn ngữ gốc, đầy đủ dấu tiếng Việt, chính tả, dấu câu và cách xuống dòng; mọi công thức toán, ký hiệu, chỉ số trên và chỉ số dưới phải viết bằng LaTeX đặt giữa hai dấu $ (công thức đứng riêng một dòng thì đặt giữa $$ và $$), ví dụ $y=C_1e^{2x}+C_2e^{-3x}$, $y^{\\prime\\prime}-7y^{\\prime}+6y=0$, $\\frac{a}{b}$, còn chữ thường để ngoài dấu $; chữ viết tay có thể khó đọc (ví dụ chữ Ch viết hoa dễ nhầm với Th, dấu hỏi dễ nhầm dấu sắc): hãy đọc kỹ từng từ rồi dựa vào ngữ cảnh cả câu để chọn từ tiếng Việt đúng nghĩa nhất, nhưng không tự ý sửa lỗi chính tả mà người viết đã viết sai một cách rõ ràng; không dịch, không tóm tắt, không thêm lời giải thích; tuyệt đối không dùng dấu ** hay bất kỳ định dạng markdown nào để in đậm hoặc in nghiêng; với bảng (kể cả khi trang được chia thành nhiều cột đặt cạnh nhau, ví dụ bảng tóm tắt công thức có mỗi cột một chủ đề) thì viết thành bảng: mỗi hàng của bảng nằm trên đúng MỘT dòng, bắt đầu và kết thúc bằng dấu |, các ô cách nhau bằng dấu |; nếu một ô có nhiều dòng thì nối các dòng đó bằng thẻ <br>; hàng đầu tiên là hàng tiêu đề cột (nếu có); phải đọc trọn từng ô hoặc từng cột từ trên xuống dưới rồi mới sang ô hoặc cột khác, tuyệt đối không trộn chữ của các cột khác nhau vào cùng một dòng; tiêu đề lớn trải ngang cả bảng thì chép thành một dòng riêng phía trên bảng; trong ô của bảng, công thức luôn đặt giữa một cặp $...$ (không dùng $$) và giữ nguyên ký hiệu đầu dòng như ▪;  chữ không đọc được thì ghi [?]; nếu ảnh không có chữ thì chỉ trả về đúng một dòng: [Không có chữ]. Hình vẽ, sơ đồ, đồ thị, hình học (ví dụ hình tam giác) KHÔNG chép thành chữ: các nhãn nằm bên trong hình (tên đỉnh, độ dài cạnh...) cũng không chép. Tại đúng vị trí hình trong thứ tự đọc, viết một dòng riêng [HÌNH 1], [HÌNH 2]... Cuối cùng, thêm dòng @@HINH@@ rồi một mảng JSON các khung hình theo đúng thứ tự, mỗi khung dạng [x1,y1,x2,y2] với toạ độ từ 0 đến 1000 tính theo chiều rộng và chiều cao ảnh (góc trên trái là 0,0); khung phải bao trọn toàn bộ hình, kể cả mọi nhãn sát mép (tên đỉnh, chữ ghi cạnh) và chừa lề rộng hơn một chút mỗi phía; mỗi hình riêng biệt (ví dụ mỗi tam giác) là một khung riêng, không được bỏ sót hình nào; nếu không có hình thì không viết dòng @@HINH@@. Chỉ trả về nội dung đã chép.";
   var OCR_ERR={network:'Không kết nối được máy chủ nhận dạng. Hãy kiểm tra mạng rồi thử lại.',server_error:'Máy chủ nhận dạng đang gặp sự cố, hãy thử lại sau ít phút.',daily_limit:'Hôm nay máy chủ đã hết lượt nhận dạng miễn phí. Vui lòng quay lại vào ngày mai.',busy:'Máy chủ đang bận, hãy thử lại sau ít giây.',no_credit:'Máy chủ nhận dạng đã hết hạn mức, vui lòng báo chủ web.',not_granted:'Bạn chưa cho phép dùng Claude để nhận dạng chữ.',rate_limited:'Đã gửi quá nhiều yêu cầu hoặc hết hạn mức. Vui lòng thử lại sau.',image_rejected:'Một ảnh không đọc được hoặc quá lớn.',refused:'AI không thể đọc hoặc chép lại nội dung của ảnh này.',empty_completion:'Không nhận dạng được chữ trong ảnh.',session_expired:'Phiên đăng nhập đã hết hạn, hãy đăng nhập lại Claude.'};
 
   function fileBase(){var n=($('name').value||'tai-lieu').split('').filter(function(ch){return '\\/:*?"<>|'.indexOf(ch)<0}).join('').replace(/\.(pdf|docx|zip|jpg|png|webp|txt)$/i,'').trim();return n||'tai-lieu'}
@@ -2357,9 +2358,17 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   route();
 
   var BS=String.fromCharCode(92);
-  var GREEK={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Pi:'Π',Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω'};
-  var SYM={cdot:'⋅',times:'×',div:'÷',pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',infty:'∞',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',in:'∈',partial:'∂',cdots:'⋯',ldots:'…',dots:'…',forall:'∀',exists:'∃',subset:'⊂',cup:'∪',cap:'∩',angle:'∠',circ:'∘',prime:'′',sim:'∼',equiv:'≡',int:'∫',sum:'∑',prod:'∏',nabla:'∇'};
-  var FN=['sin','cos','tan','cot','sec','csc','ln','log','exp','lim','max','min','det','arcsin','arccos','arctan','sinh','cosh','tanh'];
+  var GREEK={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',vartheta:'ϑ',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',varpi:'ϖ',rho:'ρ',varrho:'ϱ',sigma:'σ',varsigma:'ς',tau:'τ',upsilon:'υ',phi:'φ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Upsilon:'Υ',Phi:'Φ',Psi:'Ψ',Omega:'Ω'};
+  var SYM={cdot:'⋅',times:'×',div:'÷',pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',infty:'∞',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',in:'∈',partial:'∂',cdots:'⋯',ldots:'…',dots:'…',forall:'∀',exists:'∃',subset:'⊂',cup:'∪',cap:'∩',angle:'∠',circ:'∘',prime:'′',sim:'∼',equiv:'≡',nabla:'∇',
+    longrightarrow:'⟶',longleftarrow:'⟵',Longrightarrow:'⟹',Longleftarrow:'⟸',longleftrightarrow:'⟷',Longleftrightarrow:'⟺',implies:'⟹',impliedby:'⟸',iff:'⟺',leftarrow:'←',Leftarrow:'⇐',leftrightarrow:'↔',mapsto:'↦',uparrow:'↑',downarrow:'↓',
+    notin:'∉',ni:'∋',subseteq:'⊆',supseteq:'⊇',supset:'⊃',emptyset:'∅',varnothing:'∅',setminus:'∖',neg:'¬',lnot:'¬',land:'∧',lor:'∨',wedge:'∧',vee:'∨',perp:'⊥',parallel:'∥',mid:'∣',nmid:'∤',triangle:'△',square:'□',degree:'°',ll:'≪',gg:'≫',propto:'∝',cong:'≅',simeq:'≃',vdots:'⋮',ddots:'⋱',star:'⋆',oplus:'⊕',otimes:'⊗',bullet:'∙',therefore:'∴',because:'∵',aleph:'ℵ',hbar:'ℏ',ell:'ℓ',lbrace:'{',rbrace:'}',backslash:'\\',vert:'|',Vert:'‖',langle:'⟨',rangle:'⟩',lfloor:'⌊',rfloor:'⌋',lceil:'⌈',rceil:'⌉',nless:'≮',ngtr:'≯',nleq:'≰',ngeq:'≱',sqcup:'⊔',sqcap:'⊓',uplus:'⊎',odot:'⊙',dagger:'†',ast:'∗',Box:'□'};
+  var FN=['sin','cos','tan','cot','sec','csc','ln','log','lg','exp','lim','max','min','det','arcsin','arccos','arctan','sinh','cosh','tanh','coth','arg','gcd','inf','sup','limsup','liminf','dim','ker','Pr','sgn','cosec','mod','deg','hom'];
+  var LIMFN={lim:1,max:1,min:1,sup:1,inf:1,limsup:1,liminf:1,det:1,gcd:1,Pr:1};
+  var DBB={R:'ℝ',Z:'ℤ',N:'ℕ',Q:'ℚ',C:'ℂ',P:'ℙ',H:'ℍ',E:'𝔼'};
+  var NARY={sum:'∑',prod:'∏',coprod:'∐',int:'∫',iint:'∬',iiint:'∭',oint:'∮',bigcup:'⋃',bigcap:'⋂'};
+  var DELIM={langle:'⟨',rangle:'⟩',lbrace:'{',rbrace:'}',lfloor:'⌊',rfloor:'⌋',lceil:'⌈',rceil:'⌉',vert:'|',Vert:'‖',lvert:'|',rvert:'|'};
+  var ACC={hat:'̂',widehat:'̂',tilde:'̃',widetilde:'̃',vec:'⃗',dot:'̇',ddot:'̈',check:'̌',acute:'́',grave:'̀'};
+  var MATENV={matrix:['',''],pmatrix:['(',')'],bmatrix:['[',']'],Bmatrix:['{','}'],vmatrix:['|','|'],Vmatrix:['‖','‖'],array:['','']};
 
   function segments(line){
     var out=[],re=/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g,last=0,m;
@@ -2368,17 +2377,53 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     return out;
   }
 
+  function splitRows(body){
+    var rows=[],cur='',d=0,i=0;
+    while(i<body.length){
+      if(body.substr(i,7)===BS+'begin{')d++;else if(body.substr(i,5)===BS+'end{')d--;
+      if(d===0&&body.substr(i,2)===BS+BS){rows.push(cur);cur='';i+=2;continue}
+      cur+=body.charAt(i);i++;
+    }
+    rows.push(cur);
+    return rows.filter(function(r){return r.trim()});
+  }
+
   function tex2omml(src){
-    var p=0;
+    var p=0,limFlag=false,naryFlag='';
     function run(t,plain){return '<m:r>'+(plain?'<m:rPr><m:sty m:val="p"/></m:rPr>':'')+'<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr><m:t xml:space="preserve">'+esc(t)+'</m:t></m:r>'}
+    function runLit(t){return '<m:r><m:rPr><m:nor/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr><m:t xml:space="preserve">'+esc(t)+'</m:t></m:r>'}
     function ws(){while(src.charAt(p)===' ')p++}
     function raw(){ws();if(src.charAt(p)==='{'){var d=1,s=++p;while(p<src.length&&d){var c=src.charAt(p++);if(c==='{')d++;else if(c==='}')d--}return src.slice(s,p-1)}return src.charAt(p++)}
     function arg(){ws();if(src.charAt(p)==='{'){p++;var x=seq('}');p++;return x}return atom()}
     function seq(end){var o='';while(p<src.length&&src.charAt(p)!==end){if(src.charAt(p)===' '){p++;continue}o+=scripted()}return o}
+    function delim(){
+      ws();var c=src.charAt(p++);
+      if(c===BS){
+        var s0=p;
+        if(/[a-zA-Z]/.test(src.charAt(p))){while(/[a-zA-Z]/.test(src.charAt(p)))p++;return DELIM[src.slice(s0,p)]||''}
+        var d=src.charAt(p++);return d==='|'?'‖':(d==='{'||d==='}')?d:'';
+      }
+      return c==='.'?'':c;
+    }
+    function dxml(b,e,inner){return '<m:d><m:dPr><m:begChr m:val="'+esc(b)+'"/><m:endChr m:val="'+esc(e)+'"/></m:dPr><m:e>'+inner+'</m:e></m:d>'}
+    function acc(ch,e){return '<m:acc><m:accPr><m:chr m:val="'+ch+'"/></m:accPr><m:e>'+e+'</m:e></m:acc>'}
+    function bar(pos,e){return '<m:bar><m:barPr><m:pos m:val="'+pos+'"/></m:barPr><m:e>'+e+'</m:e></m:bar>'}
+    function grp(ch,pos,e){return '<m:groupChr><m:groupChrPr><m:chr m:val="'+ch+'"/><m:pos m:val="'+pos+'"/><m:vertJc m:val="'+(pos==='top'?'bot':'top')+'"/></m:groupChrPr><m:e>'+e+'</m:e></m:groupChr>'}
+    function upp(base,top){return '<m:limUpp><m:e>'+base+'</m:e><m:lim>'+top+'</m:lim></m:limUpp>'}
+    function low(base,bot){return '<m:limLow><m:e>'+base+'</m:e><m:lim>'+bot+'</m:lim></m:limLow>'}
     function scripted(){
-      var b=atom(),sub='',sup='';
+      limFlag=false;naryFlag='';
+      var b=atom(),isLim=limFlag,nary=naryFlag,sub='',sup='';
+      limFlag=false;naryFlag='';
       for(;;){ws();var c=src.charAt(p);
         if(c==='^'){p++;sup+=arg()}else if(c==='_'){p++;sub+=arg()}else if(c==="'"){var n='';while(src.charAt(p)==="'"){n+='′';p++}sup+=run(n)}else break}
+      if(sup===run('+'))sup=runLit('+');else if(sup===run('-'))sup=runLit('−');
+      if(sub===run('+'))sub=runLit('+');else if(sub===run('-'))sub=runLit('−');
+      if(nary){
+        ws();var body=(p<src.length&&src.charAt(p)!=='}')?scripted():run('');
+        return '<m:nary><m:naryPr><m:chr m:val="'+nary+'"/><m:limLoc m:val="'+(/[∑∏∐⋃⋂]/.test(nary)?'undOvr':'subSup')+'"/>'+(sub?'':'<m:subHide m:val="1"/>')+(sup?'':'<m:supHide m:val="1"/>')+'</m:naryPr><m:sub>'+sub+'</m:sub><m:sup>'+sup+'</m:sup><m:e>'+body+'</m:e></m:nary>';
+      }
+      if(isLim&&sub&&!sup)return low(b,sub);
       if(sub&&sup)return '<m:sSubSup><m:e>'+b+'</m:e><m:sub>'+sub+'</m:sub><m:sup>'+sup+'</m:sup></m:sSubSup>';
       if(sup)return '<m:sSup><m:e>'+b+'</m:e><m:sup>'+sup+'</m:sup></m:sSup>';
       if(sub)return '<m:sSub><m:e>'+b+'</m:e><m:sub>'+sub+'</m:sub></m:sSub>';
@@ -2392,21 +2437,57 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
         if(/[a-zA-Z]/.test(src.charAt(p))){while(/[a-zA-Z]/.test(src.charAt(p)))p++}else p++;
         var cmd=src.slice(s,p);
         if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac'){var a=arg(),b=arg();return '<m:f><m:num>'+a+'</m:num><m:den>'+b+'</m:den></m:f>'}
+        if(cmd==='binom'||cmd==='dbinom'||cmd==='tbinom'){var a1=arg(),b1=arg();return dxml('(',')','<m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>'+a1+'</m:num><m:den>'+b1+'</m:den></m:f>')}
         if(cmd==='sqrt'){var n='';ws();if(src.charAt(p)==='['){var q=src.indexOf(']',p);n=run(src.slice(p+1,q));p=q+1}var e=arg();return '<m:rad><m:radPr>'+(n?'':'<m:degHide m:val="1"/>')+'</m:radPr><m:deg>'+n+'</m:deg><m:e>'+e+'</m:e></m:rad>'}
-        if(cmd==='text'||cmd==='mathrm'||cmd==='operatorname'||cmd==='textbf'||cmd==='mathbf')return run(raw(),1);
-        if(cmd==='left'||cmd==='right'){var d=src.charAt(p++);if(d===BS)d=src.charAt(p++);return d==='.'?'':run(d)}
-        if(cmd==='begin'){
-          var nm=raw(),endTag=BS+'end{'+nm+'}',q2=src.indexOf(endTag,p),body=src.slice(p,q2<0?src.length:q2);
-          p=q2<0?src.length:q2+endTag.length;
-          var rows=body.split(BS+BS).filter(function(r){return r.trim()}).map(function(r){return '<m:e>'+tex2omml(r.split('&').join(' '))+'</m:e>'}).join('');
-          var arr='<m:eqArr>'+rows+'</m:eqArr>';
-          return nm.indexOf('cases')>=0?'<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/></m:dPr><m:e>'+arr+'</m:e></m:d>':arr;
+        if(cmd==='text'||cmd==='mathrm'||cmd==='operatorname'||cmd==='textbf'||cmd==='mathbf'||cmd==='textit'||cmd==='mathit'||cmd==='textrm'||cmd==='mbox')return run(raw(),1);
+        if(cmd==='mathbb'||cmd==='Bbb'){return run(raw().split('').map(function(ch){return DBB[ch]||ch}).join(''),1)}
+        if(cmd==='mathcal'||cmd==='mathscr'||cmd==='mathfrak'||cmd==='boldsymbol'||cmd==='bm'||cmd==='mathsf'||cmd==='mathtt')return arg();
+        if(cmd==='displaystyle'||cmd==='textstyle'||cmd==='scriptstyle'||cmd==='limits'||cmd==='nolimits'||cmd==='not'||cmd==='big'||cmd==='Big'||cmd==='bigg'||cmd==='Bigg')return '';
+        if(cmd==='boxed')return '<m:borderBox><m:e>'+arg()+'</m:e></m:borderBox>';
+        if(cmd==='overline')return bar('top',arg());
+        if(cmd==='underline')return bar('bot',arg());
+        if(cmd==='overrightarrow')return grp('→','top',arg());
+        if(cmd==='overleftarrow')return grp('←','top',arg());
+        if(ACC[cmd])return acc(ACC[cmd],arg());
+        if(cmd==='xrightarrow'||cmd==='xleftarrow'||cmd==='xRightarrow'||cmd==='xLeftarrow'){
+          ws();if(src.charAt(p)==='['){var q2=src.indexOf(']',p);p=q2<0?src.length:q2+1}
+          var t=arg();return upp(run(cmd==='xrightarrow'?'⟶':cmd==='xleftarrow'?'⟵':cmd==='xRightarrow'?'⟹':'⟸'),t);
         }
-        if(cmd==='overline'||cmd==='vec'||cmd==='hat'||cmd==='bar'||cmd==='mathbb'||cmd==='mathcal')return arg();
+        if(cmd==='overset'||cmd==='stackrel'){var o1=arg(),o2=arg();return upp(o2,o1)}
+        if(cmd==='underset'){var u1=arg(),u2=arg();return low(u2,u1)}
+        if(cmd==='left'){
+          var d1=delim(),inner='';
+          while(p<src.length&&src.substr(p,6)!==BS+'right'){if(src.charAt(p)===' '){p++;continue}inner+=scripted()}
+          var d2='';if(src.substr(p,6)===BS+'right'){p+=6;d2=delim()}
+          return dxml(d1,d2,inner);
+        }
+        if(cmd==='right'){delim();return ''}
+        if(cmd==='begin'){
+          var nm=raw(),endTag=BS+'end{'+nm+'}';
+          if(nm==='array'||nm==='tabular'){ws();if(src.charAt(p)==='{')raw()}
+          var q3=src.indexOf(endTag,p),body=src.slice(p,q3<0?src.length:q3);
+          p=q3<0?src.length:q3+endTag.length;
+          var rowsRaw=splitRows(body);
+          if(MATENV[nm]&&!(nm==='array'&&rowsRaw.every(function(r){return r.indexOf('&')<0}))){
+            var mat='<m:m>'+rowsRaw.map(function(r){return '<m:mr>'+r.split('&').map(function(cl){return '<m:e>'+tex2omml(cl)+'</m:e>'}).join('')+'</m:mr>'}).join('')+'</m:m>',dl=MATENV[nm];
+            return (dl[0]||dl[1])?dxml(dl[0],dl[1],mat):mat;
+          }
+          var arr='<m:eqArr>'+rowsRaw.map(function(r){return '<m:e>'+tex2omml(r.split('&').join(' '))+'</m:e>'}).join('')+'</m:eqArr>';
+          return nm.indexOf('cases')>=0?dxml('{','',arr):arr;
+        }
+        if(NARY[cmd]){naryFlag=NARY[cmd];return ''}
         if(GREEK[cmd])return run(GREEK[cmd]);
         if(SYM[cmd])return run(SYM[cmd]);
-        if(FN.indexOf(cmd)>=0)return run(cmd,1);
-        if(cmd===','||cmd===';'||cmd===':'||cmd==='!'||cmd===' '||cmd==='quad'||cmd==='qquad')return run(' ');
+        if(FN.indexOf(cmd)>=0){
+          if(LIMFN[cmd])limFlag=true;
+          var fr=run(cmd,1);ws();var nx=src.charAt(p);
+          if(!LIMFN[cmd]&&nx&&nx!=='^'&&nx!=='_'&&nx!=='('&&nx!=='}'&&nx!=='['&&src.substr(p,5)!==BS+'left')fr+=run(' ');
+          return fr;
+        }
+        if(cmd==='hspace'||cmd==='vspace'||cmd==='hphantom'||cmd==='vphantom'||cmd==='phantom'){raw();return run(' ')}
+        if(cmd===','||cmd===';'||cmd===':'||cmd==='!'||cmd===' '||cmd==='quad'||cmd==='qquad')return run(cmd==='quad'||cmd==='qquad'?'  ':' ');
+        if(cmd==='{'||cmd==='}'||cmd==='%'||cmd==='$'||cmd==='#'||cmd==='&'||cmd==='_')return run(cmd);
+        if(cmd==='|')return run('‖');
         if(cmd.length===1)return run(cmd);
         return run(cmd,1);
       }
@@ -2418,12 +2499,82 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   }
 
   function lineXml(line,RP){
+    var bold=false,RPB=RP.replace('<w:sz','<w:b/><w:sz');
     return segments(line).map(function(g){
       if(g.k==='m'){var o='<m:oMath>'+tex2omml(g.s)+'</m:oMath>';return g.d?'<m:oMathPara>'+o+'</m:oMathPara>':o}
-      return g.s.split('\t').map(function(t){return '<w:r>'+RP+'<w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>'}).join('<w:r>'+RP+'<w:tab/></w:r>');
+      return g.s.split('**').map(function(part,k){
+        if(k>0)bold=!bold;
+        if(!part)return '';
+        var rp=bold?RPB:RP;
+        return part.split('\t').map(function(t){return '<w:r>'+rp+'<w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>'}).join('<w:r>'+rp+'<w:tab/></w:r>');
+      }).join('');
     }).join('');
   }
 
+  /* ===== Bảng: nhận biết các dòng dạng | ô | ô | và tách thành bảng thật ===== */
+  function isRow(line){var s=String(line).trim();return s.length>2&&s.charAt(0)==='|'&&s.charAt(s.length-1)==='|'}
+  function splitCells(line){
+    var s=line.trim().slice(1,-1),cells=[],cur='',m=false;
+    for(var i=0;i<s.length;i++){
+      var c=s.charAt(i);
+      if(c===BS&&i+1<s.length){cur+=c+s.charAt(++i);continue}
+      if(c==='$')m=!m;
+      if(c==='|'&&!m){cells.push(cur.trim());cur=''}else cur+=c;
+    }
+    cells.push(cur.trim());
+    return cells;
+  }
+  function pageBlocks(p){
+    var lines=pageLines(p),out=[],i=0;
+    while(i<lines.length){
+      if(isRow(lines[i])){
+        var rows=[];
+        while(i<lines.length&&isRow(lines[i])){
+          var cs=splitCells(lines[i]);
+          if(!cs.every(function(c){return /^:?-{2,}:?$/.test(c)}))
+            rows.push(cs.map(function(c){var a=c.split(/<br\s*\/?>/i).map(function(s){return s.trim()}).filter(function(s){return s});return a.length?a:['']}));
+          i++;
+        }
+        if(rows.length){var n=Math.max.apply(null,rows.map(function(r){return r.length}));rows.forEach(function(r){while(r.length<n)r.push([''])});out.push({t:'tbl',rows:rows,n:n})}
+        continue;
+      }
+      out.push({t:'line',s:lines[i]});i++;
+    }
+    return out;
+  }
+  function plainOf(p){
+    return pageBlocks(p).map(function(b){
+      if(b.t==='line')return b.s.split('**').join('');
+      return b.rows.map(function(r){return r.map(function(c){return c.join(' ')}).join('\t')}).join('\n').split('**').join('');
+    }).join('\n');
+  }
+  function colFracs(b){
+    var ws=[],sum=0;
+    for(var k=0;k<b.n;k++){
+      var L=0;
+      b.rows.forEach(function(r){var s=0;r[k].forEach(function(ln){s=Math.max(s,segments(ln).reduce(function(a,g){return a+(g.k==='m'?Math.ceil(g.s.length*.6):g.s.length)},0))});L=Math.max(L,s)});
+      var w=Math.pow(Math.max(6,Math.min(L,120)),.7);ws.push(w);sum+=w;
+    }
+    var f=ws.map(function(w){return Math.max(.08,w/sum)}),s2=f.reduce(function(a,c){return a+c},0);
+    return f.map(function(x){return x/s2});
+  }
+  function tblXml(b,RP,pb){
+    var W=9071,fr=colFracs(b),ws=fr.map(function(x){return Math.floor(W*x)}),RPB=RP.replace('<w:sz','<w:b/><w:sz'),hdr=b.rows.length>1,
+      bd=['top','left','bottom','right','insideH','insideV'].map(function(k){return '<w:'+k+' w:val="single" w:sz="4" w:space="0" w:color="000000"/>'}).join(''),
+      grid='';
+    for(var k=0;k<b.n;k++)grid+='<w:gridCol w:w="'+ws[k]+'"/>';
+    var x=(pb?'<w:p><w:pPr><w:pageBreakBefore/></w:pPr></w:p>':'')+'<w:tbl><w:tblPr><w:tblW w:w="'+ws.reduce(function(a,c){return a+c},0)+'" w:type="dxa"/><w:tblBorders>'+bd+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>';
+    b.rows.forEach(function(r,ri){
+      var head=hdr&&ri===0;
+      x+='<w:tr>'+(head?'<w:trPr><w:tblHeader/></w:trPr>':'');
+      r.forEach(function(c,ci){
+        x+='<w:tc><w:tcPr><w:tcW w:w="'+ws[ci]+'" w:type="dxa"/>'+(head?'<w:shd w:val="clear" w:color="auto" w:fill="E7E6E6"/>':'')+'</w:tcPr>'+
+          c.map(function(ln){return '<w:p><w:pPr><w:spacing w:after="60"/>'+(head?'<w:jc w:val="center"/>':'')+'</w:pPr>'+lineXml(ln,head?RPB:RP)+'</w:p>'}).join('')+'</w:tc>';
+      });
+      x+='</w:tr>';
+    });
+    return x+'</w:tbl><w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>';
+  }
   var cr=null,cdrag=null;
   function showBox(){var b=cr.box,e=$('cropBox');if(!b){e.hidden=true;return}e.hidden=false;e.style.left=b[0]*100+'%';e.style.top=b[1]*100+'%';e.style.width=(b[2]-b[0])*100+'%';e.style.height=(b[3]-b[1])*100+'%'}
   function openCrop(p,k){cr={p:p,k:k,box:(k>=0&&p.figs[k]&&p.figs[k].box)||null};$('cropMsg').textContent='';$('cropImg').src=p.orig.url;$('cropper').hidden=false;showBox()}
@@ -2475,6 +2626,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     var key=(disp?'D':'I')+tex;if(svgCache[key])return svgCache[key];
     var r=null;
     try{
+      if(!(window.MathJax&&MathJax.tex2svgPromise)&&window.__loadLibs){window.__loadLibs(['mathjax']);for(var wi=0;wi<300&&!(window.MathJax&&MathJax.tex2svgPromise);wi++)await new Promise(function(r){setTimeout(r,100)})}
       if(window.MathJax&&MathJax.startup)await MathJax.startup.promise;
       var node=await MathJax.tex2svgPromise(tex,{display:!!disp});
       var svg=node.querySelector('svg'),vb=svg.getAttribute('viewBox').split(/\s+/).map(Number);
@@ -2509,11 +2661,81 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
       });
       y+=lh;
     }
+    var FSC=24,LHC=1.35;
+    async function layoutLines(lines,wmax,fs,bold,center){
+      var rows=[],font=(bold?'bold ':'')+fs+'px '+FONT,mc=document.createElement('canvas').getContext('2d');mc.font=font;
+      for(var q=0;q<lines.length;q++){
+        var L=fresh(),segs=segments(lines[q].split('\t').join('    ').split('**').join(''));
+        var flush=function(c){rows.push({L:L,center:c});L=fresh()};
+        var push2=function(o,a,d){if(L.w+o.w>wmax&&L.it.length)flush(center);L.it.push(o);L.w+=o.w;L.asc=Math.max(L.asc,a);L.desc=Math.max(L.desc,d)};
+        for(var si=0;si<segs.length;si++){
+          var g=segs[si],m=g.k==='m'?await mjSvg(g.s,g.d):null;
+          if(m){
+            var o={m:m,w:m.w*fs,h:m.h*fs,va:m.va*fs};
+            if(o.w>wmax){var kk=wmax/o.w;o.w*=kk;o.h*=kk;o.va*=kk}
+            if(g.d){if(L.it.length)flush(center);rows.push({L:{it:[o],w:o.w,asc:o.h+o.va,desc:Math.max(0,-o.va)},center:true})}
+            else push2(o,o.h+o.va,Math.max(0,-o.va));
+          }else{
+            mc.font=font;
+            ((g.k==='m'?'$'+g.s+'$':g.s).match(/\S+\s*|\s+/g)||[]).forEach(function(w){push2({s:w,w:mc.measureText(w).width},fs*.8,fs*.25)});
+          }
+        }
+        if(L.it.length)flush(center);else if(!segs.length)rows.push({L:fresh(),empty:true});
+      }
+      var h=0;
+      rows.forEach(function(r){var a=Math.max(r.L.asc,fs*.8),d=Math.max(r.L.desc,fs*.28);r.a=a;r.d=d;r.lh=r.empty?fs*LHC*.6:Math.max(fs*LHC,a+d+8);h+=r.lh});
+      return {rows:rows,h:h,font:font};
+    }
+    function paintRows(c2,lay,x0,y0,wbox,center){
+      var yy=y0;
+      lay.rows.forEach(function(r){
+        var base=yy+(r.lh-r.a-r.d)/2+r.a,x=(r.center||center)?x0+(wbox-r.L.w)/2:x0;
+        r.L.it.forEach(function(o){
+          if(o.m)c2.drawImage(o.m.img,x,base-o.h-o.va,o.w,o.h);
+          else{c2.font=lay.font;c2.fillStyle='#000';c2.fillText(o.s,x,base)}
+          x+=o.w;
+        });
+        yy+=r.lh;
+      });
+    }
+    async function drawTable(b){
+      var n=b.n,fr=colFracs(b),wcs=fr.map(function(x){return (W-2*M)*x}),xs=[],xa=M;wcs.forEach(function(w){xs.push(xa);xa+=w});
+      var pad=10,fs=n>=3?FSC:(n===2?26:FS),hdr=b.rows.length>1,rows=[];
+      for(var ri=0;ri<b.rows.length;ri++){
+        var head=hdr&&ri===0,cells=[],hmax=0;
+        for(var ci=0;ci<n;ci++){
+          var lay=await layoutLines(b.rows[ri][ci],wcs[ci]-2*pad,fs,head,head);
+          var cv2=document.createElement('canvas');cv2.width=Math.ceil(wcs[ci]-2*pad);cv2.height=Math.max(1,Math.ceil(lay.h));
+          var c2=cv2.getContext('2d');paintRows(c2,lay,0,0,cv2.width,head);
+          cells.push({cv:cv2,h:cv2.height});hmax=Math.max(hmax,cv2.height);
+        }
+        rows.push({cells:cells,h:hmax+2*pad,head:head});
+      }
+      rows.forEach(function(row){
+        var off=0;
+        while(off<row.h){
+          if(off===0&&row.h>H-M-y&&row.h<=H-2*M)newPage();
+          if(H-M-y<80)newPage();
+          var avail=H-M-y,seg=Math.min(row.h-off,avail);
+          if(row.head){cx.fillStyle='#e7e6e6';cx.fillRect(M,y,W-2*M,seg);cx.fillStyle='#000'}
+          row.cells.forEach(function(cl,k){
+            var x=xs[k]+pad,sy0=Math.max(0,off-pad),sy1=Math.min(cl.h,off+seg-pad);
+            if(sy1>sy0)cx.drawImage(cl.cv,0,sy0,cl.cv.width,sy1-sy0,x,y+(sy0+pad-off),cl.cv.width,sy1-sy0);
+          });
+          cx.strokeStyle='#000';cx.lineWidth=2;
+          for(var kk=0;kk<n;kk++)cx.strokeRect(xs[kk],y,wcs[kk],seg);
+          y+=seg;off+=seg;
+          if(off<row.h)newPage();
+        }
+      });
+      y+=24;
+    }
     for(var pi=0;pi<ocrPages.length;pi++){
       newPage();
-      var lines=pageLines(ocrPages[pi]);
-      for(var li=0;li<lines.length;li++){
-        var fg=figOf(ocrPages[pi],lines[li]);if(fg!==undefined){if(fg)await drawFig(fg);continue}var L=fresh(),segs=segments(lines[li].split('\t').join('    '));
+      var blocks=pageBlocks(ocrPages[pi]);
+      for(var li=0;li<blocks.length;li++){
+        if(blocks[li].t==='tbl'){await drawTable(blocks[li]);continue}
+        var fg=figOf(ocrPages[pi],blocks[li].s);if(fg!==undefined){if(fg)await drawFig(fg);continue}var L=fresh(),segs=segments(blocks[li].s.split('\t').join('    ').split('**').join(''));
         var push=function(o,a,d){if(L.w+o.w>W-2*M&&L.it.length){emit(L);L=fresh()}L.it.push(o);L.w+=o.w;L.asc=Math.max(L.asc,a);L.desc=Math.max(L.desc,d)};
         for(var si=0;si<segs.length;si++){
           var g=segs[si],m=g.k==='m'?await mjSvg(g.s,g.d):null;
@@ -2541,14 +2763,17 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   };
   $('stop').onclick=function(){if(ctl)ctl.abort()};
   $('redo').onclick=function(){$('fmt').value='ocr';syncFmt();$('go').click()};
-  $('dlTxt').onclick=function(){saveOut(fileBase()+'.txt',ocrPages.map(function(p){return p.text}).join('\n\n'),'Đã tạo xong file TXT.')};
+  $('dlTxt').onclick=function(){saveOut(fileBase()+'.txt',ocrPages.map(plainOf).join('\n\n'),'Đã tạo xong file TXT.')};
   $('dlDocx').onclick=async function(){
     if(!window.JSZip){say('Không tải được thư viện tạo Word. Vui lòng tải lại trang.',true);return}dxMedia=[];
     var RP='<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/><w:lang w:val="vi-VN" w:eastAsia="vi-VN" w:bidi="ar-SA"/></w:rPr>',body='';
     ocrPages.forEach(function(p,i){
-      pageLines(p).forEach(function(line,j){
-        var fg=figOf(p,line);if(fg!==undefined){if(fg)body+=figPara(fg,i>0&&j===0);return}var runs=lineXml(line,RP);
-        body+='<w:p><w:pPr>'+(i>0&&j===0?'<w:pageBreakBefore/>':'')+'<w:spacing w:after="120"/></w:pPr>'+runs+'</w:p>';
+      var first=true;
+      pageBlocks(p).forEach(function(b){
+        var pb=i>0&&first;first=false;
+        if(b.t==='tbl'){body+=tblXml(b,RP,pb);return}
+        var fg=figOf(p,b.s);if(fg!==undefined){if(fg)body+=figPara(fg,pb);return}
+        body+='<w:p><w:pPr>'+(pb?'<w:pageBreakBefore/>':'')+'<w:spacing w:after="120"/></w:pPr>'+lineXml(b.s,RP)+'</w:p>';
       });
     });
     var X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',zip=new JSZip();
