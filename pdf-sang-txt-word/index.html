@@ -376,6 +376,53 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   </div>
   <p class="hint" style="margin-top:16px">Chỉ tải video của chính bạn hoặc video bạn được phép sử dụng. Video thuộc về tác giả, hãy tôn trọng bản quyền và không đăng lại khi chưa được đồng ý. Công cụ chỉ hỗ trợ video công khai (không hỗ trợ video riêng tư hoặc bài đăng ảnh). Link bạn dán sẽ được gửi qua máy chủ trung gian để lấy video; chúng tôi không lưu video hay link.</p>
 </main>
+<main class="wrap" id="viewDy" hidden>
+  <div class="hero">
+    <h1>Tải video Douyin (抖音) không logo – Miễn phí</h1>
+    <p>Dán link hoặc cả đoạn chia sẻ từ Douyin • Không cần đăng nhập • Tải file MP4 về máy</p>
+  </div>
+  <div class="bar" style="align-items:stretch">
+    <input type="text" id="dylink" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Dán link Douyin (ví dụ https://v.douyin.com/...) hoặc cả đoạn chia sẻ" style="flex:1 1 280px;min-width:0">
+    <button class="btn ghost" id="dypaste" type="button">Dán</button>
+    <button class="btn" id="dygo" type="button">TẢI VIDEO</button>
+  </div>
+  <div id="dymsg" role="status" style="min-height:22px;margin:10px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
+  <div id="dydbg" class="hint" style="word-break:break-all;font-size:12px;opacity:.8"></div>
+  <div id="dyout" hidden style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+    <img id="dycover" alt="Ảnh bìa video" referrerpolicy="no-referrer" style="width:140px;max-height:250px;object-fit:cover;border-radius:12px;border:1px solid var(--line)" hidden>
+    <div style="flex:1 1 240px;min-width:0">
+      <div id="dytitle" style="font-weight:700;font-size:16px;word-break:break-word"></div>
+      <div id="dymeta" class="hint"></div>
+      <div class="bar" style="margin-top:10px">
+        <a class="btn" id="dyhd" href="#" rel="noopener">Tải video chất lượng cao</a>
+        <a class="btn ghost" id="dysd" href="#" rel="noopener">Tải video thường</a>
+      </div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:16px">Chỉ tải video của chính bạn hoặc video bạn được phép sử dụng. Video thuộc về tác giả, hãy tôn trọng bản quyền và không đăng lại khi chưa được đồng ý. Công cụ chỉ hỗ trợ video công khai (không hỗ trợ video riêng tư hoặc bài đăng ảnh). Link bạn dán sẽ được gửi qua máy chủ trung gian để lấy video; chúng tôi không lưu video hay link. Lần đầu máy chủ có thể cần tới 1 phút để khởi động.</p>
+</main>
+<main class="wrap" id="viewTr" hidden>
+  <div class="hero">
+    <h1>Dịch văn bản mọi ngôn ngữ – Sang tiếng Việt hoặc ngôn ngữ bạn chọn</h1>
+    <p>Tự nhận diện ngôn ngữ gốc • Dịch bằng AI • Giữ nguyên xuống dòng và công thức • Miễn phí</p>
+  </div>
+  <div class="bar" style="align-items:flex-end">
+    <label style="flex:1 1 260px">Dịch sang
+      <select id="trlang"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh (English)</option><option value="zh-CN">Tiếng Trung giản thể (简体中文)</option><option value="zh-TW">Tiếng Trung phồn thể (繁體中文)</option><option value="ja">Tiếng Nhật (日本語)</option><option value="ko">Tiếng Hàn (한국어)</option><option value="fr">Tiếng Pháp (Français)</option><option value="de">Tiếng Đức (Deutsch)</option><option value="es">Tiếng Tây Ban Nha (Español)</option><option value="pt">Tiếng Bồ Đào Nha (Português)</option><option value="ru">Tiếng Nga (Русский)</option><option value="it">Tiếng Ý (Italiano)</option><option value="th">Tiếng Thái (ไทย)</option><option value="id">Tiếng Indonesia</option><option value="ms">Tiếng Mã Lai (Melayu)</option><option value="hi">Tiếng Hindi (हिन्दी)</option><option value="ar">Tiếng Ả Rập (العربية)</option><option value="tr">Tiếng Thổ Nhĩ Kỳ (Türkçe)</option><option value="nl">Tiếng Hà Lan (Nederlands)</option><option value="pl">Tiếng Ba Lan (Polski)</option><option value="uk">Tiếng Ukraina (Українська)</option><option value="cs">Tiếng Séc (Čeština)</option><option value="sv">Tiếng Thụy Điển (Svenska)</option><option value="tl">Tiếng Philippines (Filipino)</option><option value="lo">Tiếng Lào (ລາວ)</option><option value="km">Tiếng Khmer (ខ្មែរ)</option><option value="my">Tiếng Myanmar (မြန်မာ)</option><option value="he">Tiếng Do Thái (עברית)</option><option value="el">Tiếng Hy Lạp (Ελληνικά)</option><option value="hu">Tiếng Hungary (Magyar)</option><option value="ro">Tiếng Romania (Română)</option><option value="fa">Tiếng Ba Tư (فارسی)</option><option value="bn">Tiếng Bengal (বাংলা)</option><option value="ne">Tiếng Nepal (नेपाली)</option></select>
+    </label>
+    <button class="btn" id="trgo" type="button">DỊCH</button>
+    <button class="btn ghost" id="trclear" type="button">Xóa</button>
+  </div>
+  <textarea id="trin" maxlength="12000" placeholder="Dán hoặc nhập văn bản cần dịch (tối đa 12.000 ký tự). Có thể là bất kỳ ngôn ngữ nào, kể cả nhiều ngôn ngữ trộn lẫn." style="width:100%;box-sizing:border-box;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:12px;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin-top:10px"></textarea>
+  <div class="hint" id="trcount" style="text-align:right">0 / 12000</div>
+  <div id="trmsg" role="status" style="min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
+  <textarea id="trout" readonly placeholder="Bản dịch sẽ hiện ở đây" style="width:100%;box-sizing:border-box;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:12px;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin-top:10px"></textarea>
+  <div class="bar" style="margin-top:8px">
+    <button class="btn ghost" id="trcopy" type="button">Sao chép bản dịch</button>
+    <button class="btn ghost" id="trdl" type="button">Tải file TXT</button>
+  </div>
+  <p class="hint" style="margin-top:14px">Bản dịch do AI thực hiện, có thể còn sai sót, hãy đọc lại với nội dung quan trọng (hợp đồng, y tế, pháp lý). Văn bản bạn nhập được gửi tới máy chủ trung gian rồi tới dịch vụ AI Gemini của Google (gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm), chúng tôi không lưu văn bản. Đừng nhập thông tin cá nhân hoặc bí mật.</p>
+</main>
 <main class="wrap" id="viewPdf" hidden>
   <div class="hero">
     <h1>Tách file PDF và chuyển PDF sang ảnh – Miễn phí</h1>
@@ -516,7 +563,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   </div>
 </main>
 <footer>© 2026 Tiện ích – Bộ công cụ PDF và ảnh miễn phí</footer>
-<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/tai-video-tiktok/">Tải video TikTok</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
+<nav class="seo-links" aria-label="Tất cả công cụ"><a href="/anh-sang-pdf/">Ghép ảnh thành PDF</a><a href="/nen-anh/">Nén ảnh</a><a href="/tach-pdf/">Tách PDF, PDF sang ảnh</a><a href="/gop-file-pdf/">Gộp file PDF</a><a href="/sap-xep-xoa-trang-pdf/">Sắp xếp, xoay, xoá trang PDF</a><a href="/pdf-sang-txt-word/">PDF sang Word / TXT (lấy chữ)</a><a href="/pdf-sang-word/">PDF sang Word giữ bố cục</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/pdf-sang-powerpoint/">PDF sang PowerPoint</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/powerpoint-sang-pdf/">PowerPoint sang PDF</a><a href="/video-sang-gif/">Video sang GIF</a><a href="/tai-video-tiktok/">Tải video TikTok</a><a href="/tai-video-douyin/">Tải video Douyin</a><a href="/dich-van-ban/">Dịch văn bản</a><a href="/csv-excel/">CSV ↔ Excel</a><a href="/html-markdown-sang-pdf/">HTML / Markdown / TXT sang PDF</a><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></nav>
 <div id="cropper" hidden>
   <div class="cropcard">
     <b>Kéo trong khung để di chuyển, kéo mép khung để chỉnh, kéo ngoài khung để vẽ khung mới</b>
@@ -1315,7 +1362,101 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     navigator.clipboard.readText().then(function(s){$('ttlink').value=(s||'').trim();if($('ttlink').value)ttGo()},function(){ttsay('Không đọc được bộ nhớ tạm. Hãy bấm giữ vào ô và chọn Dán.',true)});
   };
 
-  var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x','V2g','Tt'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint','video-sang-gif','tai-video-tiktok'];
+  /* ===== Tải video Douyin + Dịch văn bản (qua máy chủ trung gian) ===== */
+  function pickUrl(s){var m=String(s||'').match(/https?:\/\/[^\s\u3000\u4e00-\u9fff]+/);return (m?m[0]:String(s||'').trim()).replace(/[.,;:!?)\]}>"'。，！？）】》]+$/,'')}
+  var dysay=mkSay('dymsg'),dyBusy=false;
+  function dyGo(){
+    if(dyBusy)return;
+    var link=pickUrl($('dylink').value);
+    if(!link){dysay('Bạn chưa dán link Douyin.',true);return}
+    var api=ocrApi();
+    if(!api||/^__/.test(api)){dysay('Công cụ này chưa được kết nối máy chủ. Vui lòng quay lại sau.',true);return}
+    $('dydbg').textContent='';dyBusy=true;$('dygo').disabled=true;$('dygo').textContent='Đang lấy video…';$('dyout').hidden=true;dysay('Đang kết nối máy chủ… lần đầu có thể mất tới 1 phút, vui lòng chờ.');
+    fetch(api+'/douyin/info?url='+encodeURIComponent(link))
+      .then(function(r){return r.json().catch(function(){return {ok:false,error:'Máy chủ trả về dữ liệu lỗi.'}})})
+      .then(function(j){
+        if(!j.ok){dysay(j.error||'Không lấy được video.',true);if(j.debug)$('dydbg').textContent='Mã lỗi kỹ thuật: '+j.debug;return}
+        var base=api+'/douyin/dl?url='+encodeURIComponent(link);
+        $('dytitle').textContent=j.title||'Video Douyin';
+        $('dymeta').textContent=(j.author?'@'+j.author+' · ':'')+(j.duration?j.duration+' giây':'');
+        var im=$('dycover');im.hidden=true;
+        if(j.cover){im.onload=function(){im.hidden=false};im.onerror=function(){im.hidden=true};im.src=j.cover}
+        $('dyhd').href=base+'&q=hd';$('dysd').href=base+'&q=sd';
+        $('dyhd').hidden=!j.hasHd;
+        $('dysd').className=j.hasHd?'btn ghost':'btn';
+        $('dysd').textContent=j.hasHd?'Tải video thường':'Tải video (MP4)';
+        $('dyout').hidden=false;dysay('Đã tìm thấy video. Bấm nút bên dưới để tải về.');
+      })
+      .catch(function(){dysay('Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.',true)})
+      .then(function(){dyBusy=false;$('dygo').disabled=false;$('dygo').textContent='TẢI VIDEO'});
+  }
+  $('dygo').onclick=dyGo;
+  $('dylink').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();dyGo()}};
+  $('dylink').onfocus=function(){try{var a=ocrApi();if(a&&!/^__/.test(a))fetch(a+'/',{mode:'no-cors'}).catch(function(){})}catch(e){}};
+  $('dypaste').onclick=function(){
+    if(!navigator.clipboard||!navigator.clipboard.readText){dysay('Trình duyệt không cho dán tự động. Hãy bấm giữ vào ô và chọn Dán.',true);return}
+    navigator.clipboard.readText().then(function(s){$('dylink').value=(s||'').trim();if($('dylink').value)dyGo()},function(){dysay('Không đọc được bộ nhớ tạm. Hãy bấm giữ vào ô và chọn Dán.',true)});
+  };
+
+  var trsay=mkSay('trmsg'),trBusy=false,TR_MAX=12000,TR_CHUNK=3000;
+  var TR_ERR={network:'Không kết nối được máy chủ dịch. Hãy kiểm tra mạng rồi thử lại.',server_error:'Máy chủ dịch đang gặp sự cố, hãy thử lại sau ít phút.',rate_limited:'Dịch vụ AI miễn phí đang hết lượt trong lúc này, hãy thử lại sau ít phút.',daily_limit:'Hôm nay máy chủ đã hết lượt dịch miễn phí. Vui lòng quay lại vào ngày mai.',busy:'Máy chủ đang bận, hãy thử lại sau ít giây.',refused:'AI không thể dịch nội dung này.',empty_completion:'Không nhận được bản dịch, hãy thử lại.',too_long:'Văn bản quá dài.',bad_lang:'Ngôn ngữ đích không được hỗ trợ.',empty:'Bạn chưa nhập văn bản cần dịch.'};
+  function trChunks(text,max){
+    var lines=text.split('\n'),out=[],cur='';
+    function push(){if(cur)out.push(cur);cur=''}
+    lines.forEach(function(ln){
+      while(ln.length>max){
+        var cut=ln.slice(0,max),k=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('。'),cut.lastIndexOf('! '),cut.lastIndexOf('? '),cut.lastIndexOf(' '));
+        if(k<max*0.4)k=max-1;
+        if(cur){push()}
+        out.push(ln.slice(0,k+1));ln=ln.slice(k+1);
+      }
+      if(cur.length+ln.length+1>max)push();
+      cur=cur?cur+'\n'+ln:ln;
+    });
+    push();
+    return out;
+  }
+  async function trGo(){
+    if(trBusy)return;
+    var txt=$('trin').value.replace(/\r/g,'').trim(),api=ocrApi();
+    if(!txt){trsay('Bạn chưa nhập văn bản cần dịch.',true);return}
+    if(!api||/^__/.test(api)){trsay('Công cụ này chưa được kết nối máy chủ. Vui lòng quay lại sau.',true);return}
+    var lang=$('trlang').value,chunks=trChunks(txt,TR_CHUNK),outs=[];
+    try{localStorage.setItem('trlang',lang)}catch(e){}
+    trBusy=true;$('trgo').disabled=true;$('trgo').textContent='Đang dịch…';$('trout').value='';
+    try{
+      for(var i=0;i<chunks.length;i++){
+        trsay('Đang dịch'+(chunks.length>1?' phần '+(i+1)+'/'+chunks.length:'')+'… lần đầu máy chủ có thể cần tới 1 phút để khởi động.');
+        var r,j=null;
+        try{r=await fetch(api+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:chunks[i],target:lang})})}
+        catch(e){throw {code:'network'}}
+        try{j=await r.json()}catch(e){}
+        if(!r.ok||!j||!j.ok)throw {code:(j&&j.code)||(r.status===429?'rate_limited':'server_error'),detail:j?j.detail:('HTTP '+r.status)};
+        outs.push(j.text);
+        $('trout').value=outs.join('\n');
+      }
+      trsay('Đã dịch xong. Bản dịch do AI thực hiện, hãy đọc lại với nội dung quan trọng.');
+    }catch(e){
+      trsay((TR_ERR[e&&e.code]||'Có lỗi khi dịch. Vui lòng thử lại.')+(e&&e.detail?' ['+String(e.detail).slice(0,100)+']':'')+(outs.length?' (đã dịch được '+outs.length+'/'+chunks.length+' phần).':''),true);
+    }finally{trBusy=false;$('trgo').disabled=false;$('trgo').textContent='DỊCH'}
+  }
+  function trCount(){$('trcount').textContent=$('trin').value.length+' / '+TR_MAX}
+  $('trgo').onclick=trGo;
+  $('trin').oninput=trCount;
+  $('trin').onfocus=function(){try{var a=ocrApi();if(a&&!/^__/.test(a))fetch(a+'/',{mode:'no-cors'}).catch(function(){})}catch(e){}};
+  $('trclear').onclick=function(){$('trin').value='';$('trout').value='';trCount();trsay('')};
+  try{var sl=localStorage.getItem('trlang');if(sl&&$('trlang').querySelector('option[value="'+sl+'"]'))$('trlang').value=sl}catch(e){}
+  $('trcopy').onclick=function(){
+    var v=$('trout').value;if(!v){trsay('Chưa có bản dịch để sao chép.',true);return}
+    function fb(){$('trout').select();try{document.execCommand('copy');trsay('Đã sao chép bản dịch.')}catch(e){trsay('Không sao chép được, hãy bôi đen và sao chép thủ công.',true)}}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){trsay('Đã sao chép bản dịch.')},fb);else fb();
+  };
+  $('trdl').onclick=function(){
+    var v=$('trout').value;if(!v){trsay('Chưa có bản dịch để tải.',true);return}
+    savex(trsay,'dich-van-ban.txt',new Blob(['\ufeff'+v],{type:'text/plain;charset=utf-8'}),'Đã lưu file dich-van-ban.txt');
+  };
+
+  var VIEWS=['Home','Conv','Comp','Pdf','Merge','P2t','Sheet','H2p','Org','O2p','P2x','V2g','Tt','Dy','Tr'],HASH=['','anh-sang-pdf','nen-anh','tach-pdf','gop-file-pdf','pdf-sang-txt-word','csv-excel','html-markdown-sang-pdf','sap-xep-xoa-trang-pdf','word-excel-sang-pdf','pdf-sang-excel-powerpoint','video-sang-gif','tai-video-tiktok','tai-video-douyin','dich-van-ban'];
   function route(){var i=HASH.indexOf(location.hash.replace('#','')||window.__TOOL||'');tab(i<0?0:i,true)}
   window.addEventListener('hashchange',route);
   function cleanName(s,d){var n=(s||d).split('').filter(function(ch){return '\\/:*?"<>|'.indexOf(ch)<0}).join('').replace(/\.(pdf|docx|zip|jpg|png|webp|txt|xlsx|csv)$/i,'').trim();return n||d}
@@ -1346,7 +1487,9 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     {g:3,v:2,t:'Nén ảnh',d:'Giảm MB xuống KB hàng loạt'},
     {g:3,v:6,t:'CSV ↔ Excel',d:'Đổi qua lại, giữ tiếng Việt'},
     {g:4,v:11,t:'Video → GIF',d:'Nhiều mức chất lượng, chạy trên máy'},
-    {g:4,v:12,t:'Tải video TikTok',d:'Không logo, dán link là tải'}
+    {g:4,v:12,t:'Tải video TikTok',d:'Không logo, dán link là tải'},
+    {g:4,v:13,t:'Tải video Douyin',d:'Không logo, dán link là tải (抖音)'},
+    {g:3,v:14,t:'Dịch văn bản',d:'Mọi ngôn ngữ sang tiếng Việt hoặc ngôn ngữ bạn chọn'}
   ];
   var EXT={pdf:[1,0,9,11,10,2,3,4],jpg:[12,13],jpeg:[12,13],png:[12,13],webp:[12,13],csv:[14,6],mp4:[15],mov:[15],webm:[15],m4v:[15],mkv:[15],ogv:[15],xlsx:[6,14],xls:[6,14],doc:[5],docx:[5],ppt:[7],pptx:[7],txt:[8],md:[8],html:[8],htm:[8]};
   var hfiles=[];
