@@ -102,6 +102,14 @@ nav{flex-wrap:wrap}
 #cropBox{position:absolute;border:2px dashed #ff3b3b;background:rgba(255,59,59,.14);pointer-events:none}
 @media (max-width:560px){.ocrrow{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+
+.zalo-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;border-radius:50%;box-shadow:0 6px 18px rgba(0,104,255,.38);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}
+.zalo-fab:hover,.zalo-fab:focus-visible{transform:scale(1.07)}
+.zalo-fab svg{width:56px;height:56px;display:block}
+.zalo-tip{position:absolute;right:66px;white-space:nowrap;background:#1f2937;color:#fff;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:8px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.zalo-fab:hover .zalo-tip,.zalo-fab:focus-visible .zalo-tip{opacity:1}
+@media(max-width:600px){.zalo-fab{width:52px;height:52px;right:14px}.zalo-fab svg{width:52px;height:52px}.zalo-tip{display:none}}
+@media print{.zalo-fab{display:none}}
 </style>
 <link rel="canonical" href="https://tienich.dynv6.net/gop-file-pdf/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -3130,6 +3138,12 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   };
 })();
 </script>
+<!--ZALO-->
+<a id="zaloBtn" class="zalo-fab" href="https://zalo.me/0866696708" target="_blank" rel="noopener" aria-label="Nhắn Zalo để báo lỗi hoặc góp ý" title="Nhắn Zalo báo lỗi hoặc góp ý" onclick="window.gtag&&gtag('event','zalo_click')">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0068FF"/><rect x="9" y="11" width="30" height="22" rx="8" fill="#fff"/><path d="M13 31h9l-9 8z" fill="#fff"/><text x="24" y="26.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="700" fill="#0068FF">Zalo</text></svg>
+  <span class="zalo-tip">Báo lỗi / góp ý qua Zalo</span>
+</a>
+<!--/ZALO-->
 <script>(function(){var c=window.__PAGE||{};if(c.mode){var s=document.getElementById('xmode');if(s)s.value=c.mode}if(c.h1){var h=document.querySelector('main:not([hidden]) h1');if(h)h.textContent=c.h1}})();</script><noscript><p style="text-align:center;padding:20px">Trang cần bật JavaScript để chạy công cụ.</p></noscript>
 </body>
 </html>
