@@ -424,11 +424,12 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   </div>
   <div id="trmsg" role="status" style="min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--brand);font-weight:600"></div>
   <textarea id="trout" placeholder="Bản dịch sẽ hiện ở đây. Bạn có thể sửa trực tiếp trước khi sao chép hoặc tải về." style="width:100%;box-sizing:border-box;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:12px;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin-top:10px"></textarea>
-  <div id="trnote" class="hint" hidden style="margin-top:6px">Ký hiệu khoa học đang ở dạng $…$ (ví dụ $V_{IH}$). Khi tải <b>file Word</b>, chúng thành công thức chuẩn; khi tải <b>file TXT</b>, chúng đổi sang chữ thường (V_IH, µA, kΩ). Bạn có thể sửa trực tiếp trong ô.</div>
+  <div id="trnote" class="hint" hidden style="margin-top:6px">Ký hiệu khoa học đang ở dạng $…$ (ví dụ $V_{IH}$). Khi tải <b>file Word</b> hoặc <b>file PDF</b>, chúng thành công thức và bảng chuẩn; khi tải <b>file TXT</b>, chúng đổi sang chữ thường (V_IH, µA, kΩ). Bạn có thể sửa trực tiếp trong ô.</div>
   <div class="bar" style="margin-top:8px">
     <button class="btn ghost" id="trcopy" type="button">Sao chép bản dịch</button>
     <button class="btn ghost" id="trdl" type="button">Tải file TXT</button>
     <button class="btn ghost" id="trdocx" type="button">Tải file Word</button>
+    <button class="btn ghost" id="trpdf" type="button">Tải file PDF</button>
   </div>
   <p class="hint" style="margin-top:14px">Bản dịch do AI thực hiện, có thể còn sai sót, hãy đọc lại với nội dung quan trọng (hợp đồng, y tế, pháp lý). Với tệp, web chỉ lấy chữ để dịch, không giữ nguyên bố cục, hình ảnh và định dạng gốc. Văn bản, ảnh và tài liệu bạn đưa lên được gửi tới máy chủ trung gian rồi tới dịch vụ AI Gemini của Google (gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm), chúng tôi không lưu lại. Đừng đưa lên thông tin cá nhân hoặc bí mật.</p>
 </main>
@@ -1426,19 +1427,28 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     }
   }
   function trOpts(extra){return {style:$('trstyle').value,target:$('trlang').value,deep:$('trdeep').checked}}
+  function trTidy(s){
+    return String(s)
+      .replace(/\$\s*(-?)(\d+(?:[.,]\d+)?)\s*\$/g,function(m,sg,n){return (sg?'−':'')+n})
+      .replace(/\$\s*\\(?:mathrm|text|textrm)\{([^{}$\\]+)\}\s*\$/g,'$1')
+      .replace(/\$\s*\\mu\s*\\(?:mathrm|text)\{([A-Za-z]+)\}\s*\$/g,'µ$1')
+      .replace(/\$\s*\\Omega\s*\$/g,'Ω').replace(/\$\s*\\mu\s*\$/g,'µ').replace(/\$\s*\\Delta\s*\$/g,'Δ')
+      .replace(/\$\s*\\(le|leq)\s*\$/g,'≤').replace(/\$\s*\\(ge|geq)\s*\$/g,'≥').replace(/\$\s*\\pm\s*\$/g,'±')
+      .replace(/\$\s*(-?\d+(?:[.,]\d+)?)\s*\^\{\\circ\}\s*\\(?:mathrm|text)\{([CF])\}\s*\$/g,function(m,n,u){return n.replace('-','−')+' °'+u});
+  }
   async function trText(chunk,ctx){
     var o=trOpts(),body={text:chunk,target:o.target,style:o.style,deep:o.deep};
     if(ctx&&ctx.src){body.ctx_src=ctx.src;body.ctx_tr=ctx.tr}
-    var out=await trPost('/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var out=trTidy(await trPost('/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}));
     var warn=false;
     if(!trCheck(chunk,out)){
       body.deep=true;
-      try{var out2=await trPost('/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},1);if(trCheck(chunk,out2))out=out2;else warn=true}catch(e){if(e.code==='cancelled')throw e;warn=true}
+      try{var out2=await trPost('/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},1);if(trCheck(chunk,out2))out=trTidy(out2);else warn=true}catch(e){if(e.code==='cancelled')throw e;warn=true}
     }
     if(o.deep){
       try{
         var rv=await trPost('/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:chunk,draft:out,target:o.target,style:o.style,deep:true})},2);
-        if(trCheck(chunk,rv))out=rv;
+        if(trCheck(chunk,rv))out=trTidy(rv);
       }catch(e){if(e.code==='cancelled')throw e}
     }
     return {text:out,warn:warn};
@@ -1446,7 +1456,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   async function trImage(blob){
     var o=trOpts(),fd=new FormData();
     fd.append('image',blob,'page.jpg');fd.append('target',o.target);fd.append('style',o.style);if(o.deep)fd.append('deep','1');
-    return trPost('/translate-image',{method:'POST',body:fd});
+    return trTidy(await trPost('/translate-image',{method:'POST',body:fd}));
   }
   /* ----- đọc tệp ----- */
   function trJpeg(src,w,h){
@@ -1872,6 +1882,17 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   $('trdl').onclick=function(){
     var v=$('trout').value;if(!v){trsay('Chưa có bản dịch để tải.',true);return}
     savex(trsay,'dich-van-ban.txt',new Blob(['\ufeff'+trPlain(v)],{type:'text/plain;charset=utf-8'}),'Đã lưu file dich-van-ban.txt');
+  };
+  $('trpdf').onclick=async function(){
+    var v=$('trout').value;if(!v){trsay('Chưa có bản dịch để tải.',true);return}
+    var b=$('trpdf'),keep=ocrPages;b.disabled=true;trsay('Đang tạo PDF… lần đầu có thể mất vài giây để nạp thư viện công thức.');
+    window.__trRtl=/^(ar|he|fa)$/.test($('trlang').value);
+    try{
+      ocrPages=[{text:v,figs:[],orig:null}];
+      var blob=await ocrPdf();
+      savex(trsay,'dich-van-ban.pdf',blob,'Đã lưu file dich-van-ban.pdf (PDF dạng ảnh trang, không bôi đen chữ được; cần chữ thì dùng file Word).');
+    }catch(e){trsay((e&&e.message)||'Không tạo được PDF.',true)}
+    finally{ocrPages=keep;window.__trRtl=false;b.disabled=false}
   };
   $('trdocx').onclick=async function(){
     var v=$('trout').value;if(!v){trsay('Chưa có bản dịch để tải.',true);return}
@@ -3078,9 +3099,11 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
   }
 
   /* ===== Bảng: nhận biết các dòng dạng | ô | ô | và tách thành bảng thật ===== */
-  function isRow(line){var s=String(line).trim();return s.length>2&&s.charAt(0)==='|'&&s.charAt(s.length-1)==='|'}
+  function pipesOut(s){var n=0,m=false;for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c===BS){i++;continue}if(c==='$')m=!m;else if(c==='|'&&!m)n++}return n}
+  function isRow(line){var s=String(line).trim();if(s.length<3)return false;if(s.charAt(0)==='|'&&s.charAt(s.length-1)==='|')return true;return pipesOut(s)>=2}
   function splitCells(line){
-    var s=line.trim().slice(1,-1),cells=[],cur='',m=false;
+    var s0=line.trim();if(s0.charAt(0)!=='|')s0='|'+s0;if(s0.charAt(s0.length-1)!=='|'||s0.charAt(s0.length-2)===BS)s0+='|';
+    var s=s0.slice(1,-1),cells=[],cur='',m=false;
     for(var i=0;i<s.length;i++){
       var c=s.charAt(i);
       if(c===BS&&i+1<s.length){cur+=c+s.charAt(++i);continue}
@@ -3101,7 +3124,15 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
             rows.push(cs.map(function(c){var a=c.split(/<br\s*\/?>/i).map(function(s){return s.trim()}).filter(function(s){return s});return a.length?a:['']}));
           i++;
         }
-        if(rows.length){var n=Math.max.apply(null,rows.map(function(r){return r.length}));rows.forEach(function(r){while(r.length<n)r.push([''])});out.push({t:'tbl',rows:rows,n:n})}
+        if(rows.length){
+          var cnt={},best=rows[0].length;
+          rows.forEach(function(r){cnt[r.length]=(cnt[r.length]||0)+1});
+          Object.keys(cnt).forEach(function(k){if(cnt[k]>cnt[best]||(cnt[k]===cnt[best]&&+k===rows[0].length))best=+k});
+          var n=Math.max.apply(null,rows.map(function(r){return r.length}));
+          if(best>=3&&n>best){n=best;rows.forEach(function(r){while(r.length>n){var last=r.pop();r[r.length-1]=r[r.length-1].concat(last.filter(function(s){return s}))}})}
+          rows.forEach(function(r){while(r.length<n)r.push([''])});
+          out.push({t:'tbl',rows:rows,n:n});
+        }
         continue;
       }
       out.push({t:'line',s:lines[i]});i++;
@@ -3115,14 +3146,30 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     }).join('\n');
   }
   function colFracs(b){
-    var ws=[],sum=0;
+    var ws=[],mins=[],sum=0;
     for(var k=0;k<b.n;k++){
-      var L=0;
-      b.rows.forEach(function(r){var s=0;r[k].forEach(function(ln){s=Math.max(s,segments(ln).reduce(function(a,g){return a+(g.k==='m'?Math.ceil(g.s.length*.6):g.s.length)},0))});L=Math.max(L,s)});
+      var L=0,lw=0;
+      b.rows.forEach(function(r){
+        var s=0;
+        r[k].forEach(function(ln){
+          var tot=0;
+          segments(ln).forEach(function(g){
+            if(g.k==='m'){var m=g.s.replace(/\\[a-zA-Z]+|[{}_^\\ ]/g,'').length;tot+=Math.ceil(m*0.75);lw=Math.max(lw,m*0.75)}
+            else{tot+=g.s.length;g.s.split(/\s+/).forEach(function(w){lw=Math.max(lw,w.length)})}
+          });
+          s=Math.max(s,tot);
+        });
+        L=Math.max(L,s);
+      });
       var w=Math.pow(Math.max(6,Math.min(L,120)),.7);ws.push(w);sum+=w;
+      mins.push(Math.min(0.3,(lw+2.8)*0.0138));
     }
-    var f=ws.map(function(w){return Math.max(.08,w/sum)}),s2=f.reduce(function(a,c){return a+c},0);
-    return f.map(function(x){return x/s2});
+    var f=ws.map(function(w){return w/sum}),sm=mins.reduce(function(a,c){return a+c},0);
+    if(sm>=1)return mins.map(function(m){return m/sm});
+    var f2=f.map(function(x,i){return Math.max(x,mins[i])}),s2=f2.reduce(function(a,c){return a+c},0);
+    if(s2>1){var ex=f2.reduce(function(a,c,i){return a+(c-mins[i])},0),sc=(1-sm)/ex;f2=f2.map(function(c,i){return mins[i]+(c-mins[i])*sc})}
+    else f2=f2.map(function(c){return c/s2});
+    return f2;
   }
   function tblXml(b,RP,pb){
     var W=9071,fr=colFracs(b),ws=fr.map(function(x){return Math.floor(W*x)}),RPB=RP.replace('<w:sz','<w:b/><w:sz'),hdr=b.rows.length>1,
@@ -3219,10 +3266,10 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
     function emit(L,center){
       var a=Math.max(L.asc,FS*.8),d=Math.max(L.desc,FS*.28),lh=Math.max(FS*LH,a+d+10);
       if(y+lh>H-M)newPage();
-      var base=y+(lh-a-d)/2+a,x=center?(W-L.w)/2:M;
-      L.it.forEach(function(o){
+      var rtl=!!window.__trRtl,base=y+(lh-a-d)/2+a,x=center?(W-L.w)/2:(rtl?W-M-L.w:M);
+      (rtl?L.it.slice().reverse():L.it).forEach(function(o){
         if(o.m)cx.drawImage(o.m.img,x,base-o.h-o.va,o.w,o.h);
-        else{cx.font=FS+'px '+FONT;cx.fillText(o.s,x,base)}
+        else{cx.font=FS+'px '+FONT;cx.textAlign='left';cx.direction=rtl?'rtl':'ltr';cx.fillText(o.s,x,base)}
         x+=o.w;
       });
       y+=lh;
